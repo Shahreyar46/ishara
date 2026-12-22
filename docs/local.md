@@ -7,12 +7,12 @@ Once the models are downloaded, all of these routes can run with the internet di
 ## Ollama
 
 1. Install [Ollama](https://ollama.com/download), disable its cloud features and start it. Keep the server on this computer.
-2. Run `ollama pull qwen3-vl:2b-instruct`. This was the quickest model in my [pointing test](latency.md#local-models).
+2. Run `ollama pull qwen3-vl:2b-instruct`. This was the quickest model in my pointing test.
 3. Open **Settings → Connection** in Ishara. Select **Ollama**, choose the installed model, and save. Try `point to the mute button` while the call controls are visible. This phrasing draws a label. It won’t click a guessed coordinate.
 
 Ishara checks the model’s local metadata and vision support before sending an image. A text-only model, a cloud tag or an alias that points to a remote model won’t work. For speech, add Whisper below.
 
-I’d try [Qwen3-VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct) first. It placed the marker inside all seven controls in my [screenshot test](latency.md#pointing-at-controls). [4B Instruct](https://ollama.com/library/qwen3-vl:4b-instruct) matched that result and took longer. Gemma 3 4B found one of seven. Check the labels in your own apps before asking a model to click. These results cover seven images and say little about longer tasks.
+I’d try [Qwen3-VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct) first. It placed the marker inside all seven controls in my screenshot test. [4B Instruct](https://ollama.com/library/qwen3-vl:4b-instruct) matched that result and took longer. Gemma 3 4B found one of seven. Check the labels in your own apps before asking a model to click. These results cover seven images and say little about longer tasks.
 
 ## Studio
 
@@ -53,7 +53,7 @@ sh ./models/download-ggml-model.sh base
 
 This downloads the multilingual `base` model (148 MB). On Windows the program is `build\bin\Release\whisper-server.exe`.
 
-Start with `base` for faster transcription, especially on a CPU. If Whisper often mishears short commands, try `small` (488 MB). In the [12-command test](benchmarks/whisper.md), `small` matched 10 shortcuts and `base` matched 8. Your microphone, language and hardware can change the result.
+Start with `base` for faster transcription, especially on a CPU. If Whisper often mishears short commands, try `small` (488 MB). In the 12-command test, `small` matched 10 shortcuts and `base` matched 8. Your microphone, language and hardware can change the result.
 
 To switch, stop the server, run `sh ./models/download-ggml-model.sh small`, then start it again with `--model models/ggml-small.bin`.
 
@@ -78,8 +78,6 @@ On Windows, if the bar keeps focus when voice starts, Ishara briefly hides it an
 Sign in through Codex and choose a vision model. With local Whisper enabled, it doesn’t need native audio support. You don’t need Ollama or a local vision model. Save your changes, start listening and try “scroll down”, “a little more” or “new tab”. These commands run locally without sending a screenshot. Try “what does this error mean?” and ChatGPT receives the transcript and screen image. Your usual plan limits apply.
 
 Whisper can start transcribing a short command during the pause at the end. If you continue speaking before the pause ends, Ishara discards that attempt. Press Escape to stop. If Whisper goes offline, you can still type. Restart the server and click **Refresh** to use voice again. Changing the speech setting clears **Listen automatically on launch** until you choose it again.
-
-[See my setup with Terra and rerun the scroll benchmark](fast-voice.md#run-the-test).
 
 ## MiniCPM Live
 

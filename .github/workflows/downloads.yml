@@ -1,6 +1,7 @@
-name: Downloads
-# Builds the installers. A version tag also puts them in a draft release,
-# which stays private until someone publishes it.
+name: Release
+# A version tag such as v0.2.5 tests the code, builds the installers and
+# publishes them. Installed copies and the install commands look only at the
+# newest published release. Run it by hand to build without publishing.
 on:
   push:
     tags: ["v*"]
@@ -10,8 +11,27 @@ permissions:
   contents: read
 
 jobs:
+  check:
+    name: Check
+    timeout-minutes: 15
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: The tag must be the version in package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - run: npm run check
   build:
     name: Build · ${{ matrix.os }}
+    needs: check
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -22,7 +42,7 @@ jobs:
           - os: macos-latest
             args: --mac --arm64
           - os: ubuntu-22.04
-            args: --linux AppImage --x64
+            args: --linux AppImage --x64 --config.appImage.artifactName='Ishara-${version}-linux-x64.${ext}'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,39 +56,51 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run servers
       - name: Build without a signing certificate
+        shell: bash
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: npx electron-builder ${{ matrix.args }} --publish never
       - name: Keep the installers
         shell: bash
-        env:
-          NAME: ${{ matrix.os }}
         run: |
           mkdir out
           for f in dist/*.exe dist/*.dmg dist/*.AppImage dist/*.zip; do
             [ -f "$f" ] && mv "$f" out/
           done
-          cd out
-          if command -v sha256sum >/dev/null; then sha256sum * > "SHA256-$NAME.txt"; else shasum -a 256 * > "SHA256-$NAME.txt"; fi
-          ls -la
-      - uses: actions/upload-artifact@v4
+          ls -la out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ishara-${{ matrix.os }}
           path: out/
           if-no-files-found: error
-  draft:
+  publish:
+    name: Publish
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           merge-multiple: true
           path: out
-      - name: Create a draft release
+      - name: Publish the release once every file is there
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" out/* --draft --prerelease --title "Ishara ${GITHUB_REF_NAME#v}" --notes "Early version. These files are not signed, so Windows and macOS will warn you. See docs/guide.md."
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cd out
+          for f in win-x64-Setup.exe mac-arm64.zip mac-arm64.dmg linux-x64.AppImage; do
+            test -f "Ishara-$version-$f"
+          done
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+          {
+            echo "Install or update with one command: see the [README](https://github.com/$GH_REPO#install)."
+            echo
+            echo "These files are not signed yet, so Windows and macOS may warn about them. Compare a file with \`SHA256SUMS\` to be sure it is the one built here."
+          } > ../notes.md
+          gh release create "$GITHUB_REF_NAME" ./* --draft --verify-tag --title "Ishara $version" --notes-file ../notes.md --generate-notes
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest

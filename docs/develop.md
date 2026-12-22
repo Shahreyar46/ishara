@@ -142,7 +142,23 @@ npm run voice      # Windows only, once
 npm run dist:win   # the Setup.exe lands in dist/
 ```
 
-`dist/` is not in git. To share a build, attach it to a GitHub Release.
+`dist/` is not in git.
+
+## 8. Release a version
+
+1. Raise `version` in `package.json` and `package-lock.json`: `npm version 0.2.6 --no-git-tag-version`. Commit and push it.
+2. Tag that commit and push the tag:
+
+   ```sh
+   git tag v0.2.6
+   git push origin v0.2.6
+   ```
+
+GitHub then runs the tests, builds the Windows, Mac and Linux files and publishes them with `SHA256SUMS` ([downloads.yml](../.github/workflows/downloads.yml)). It stops if a test fails or the tag differs from the version. From then on the install commands give people this version, and installed copies tell people about it within a day.
+
+To build without publishing, run the **Release** workflow by hand under **Actions**.
+
+**In a fork,** put your own `owner/name` in `releases` in `app/updates.js` and in `install.ps1` and `install.sh`. Otherwise your copies look for updates here.
 
 ### Make the icon files
 

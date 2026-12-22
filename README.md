@@ -4,11 +4,54 @@
 
 > **Early version.** Try it on things that are safe to get wrong.
 
-**Install on Windows: [Install guide](docs/install.md) · [বাংলায় ইনস্টল গাইড](docs/install.bn.md)**
+**[Install](#install)** · **[Use it](#use-it)** · [Update](#update) · [Full guide](docs/guide.md) · [বাংলা গাইড](docs/guide.bn.md) · [Work on the code](#run-or-change-the-code)
 
 Say "scroll down", "open Calculator" or "where do I turn on captions?". Ishara looks at your screen, then points, clicks, scrolls and types for you.
 
-**[How to use it](docs/guide.md)** · **[বাংলা গাইড](docs/guide.bn.md)**
+## Install
+
+One command downloads the newest release, checks it against its SHA-256 list and installs it.
+
+**Windows 10 or 11.** Open PowerShell and paste:
+
+```powershell
+irm https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.ps1 | iex
+```
+
+It also adds Microsoft's C++ runtime if voice needs it. Windows asks for permission for that part.
+
+**macOS (Apple silicon) and Linux (x64).** Open a terminal and paste:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.sh | sh
+```
+
+**With Node.js**, on any of them:
+
+```sh
+npx github:Shahreyar46/ishara
+```
+
+**By hand.** Get the file from [Releases](https://github.com/Shahreyar46/ishara/releases/latest). The files are not signed yet, so Windows and macOS warn about them. The [Windows guide](docs/install.md) ([বাংলা](docs/install.bn.md)) goes through every step and the usual problems.
+
+## Use it
+
+1. Open Ishara. Setup helps you choose an AI, a microphone and a shortcut. You can skip any part.
+2. Press **Alt + Space** from anywhere.
+3. Type what you want, or press the microphone and say it.
+
+| Say or type                                        | What happens                       |
+| -------------------------------------------------- | ---------------------------------- |
+| `scroll down`, `open Calculator`, `press ctrl+t`   | Happens at once, without an AI     |
+| `Where do I turn on captions?`                     | Marks the place on your screen     |
+| `Type "Hello" in the search box, then press Enter` | Your AI works it out, step by step |
+| `remind me in 10 minutes to call home`             | Tells you when it's time           |
+
+Press **Esc** or **Stop** at any time. More: [full guide](docs/guide.md) · [all built-in commands](docs/commands.md) · [without a cloud AI](docs/local.md) · [Linux](docs/linux.md) · [command line](docs/cli.md)
+
+## Update
+
+Ishara asks once whether it may look for a new version every day. When there is one, it tells you and opens the release page. **Settings → More → Updates → Check now** looks at once. To update, run the install command again: your settings stay.
 
 ## What makes it different
 
@@ -39,9 +82,9 @@ Claude Code does the thinking and Ishara is its eyes and hands.
 
 The same privacy view, questions and Esc apply. Other agents that support MCP over stdio can run `app/mcp.js` the same way. They can look and act step by step, or hand over a whole task with `ask`, `status` and `stop`. For agents that need HTTP, set `ISHARA_MCP_TOKEN` and run `node app/mcp.js --http`. This works on Windows and macOS.
 
-## Run from source
+## Run or change the code
 
-You need Node.js 24.
+You need [Git](https://git-scm.com) and [Node.js 24](https://nodejs.org).
 
 ```sh
 git clone https://github.com/Shahreyar46/ishara.git
@@ -50,13 +93,17 @@ npm ci
 npm start
 ```
 
-Build the Windows installer: `npm run voice`, then `npm run dist:win`. It lands in `dist/`. The private on-device model is left out unless `npm run servers` built it.
+To change it, press **Fork** on GitHub and clone your own copy instead. The code is MIT: use it, change it and share it, and keep the [license](LICENSE) with it.
 
-Speech recognition on your computer needs one more step: `npm run voice` on Windows, or `npm run whisper` on a Mac with Git, CMake and a C++ compiler.
+| Command             | What it does                                                    |
+| ------------------- | --------------------------------------------------------------- |
+| `npm run voice`     | Adds speech recognition on Windows, once                        |
+| `npm run whisper`   | The same on a Mac. Needs Git, CMake and a C++ compiler          |
+| `npm run check`     | Formatting and all tests                                        |
+| `npm run smoke`     | Tests the real windows                                          |
+| `npm run dist:win`  | Builds the Windows installer into `dist/`, after `npm run voice` |
 
-Full guide for contributors: [docs/develop.md](docs/develop.md).
-
-Tests: `npm run check`, `npm run smoke` for the real windows, and `npm run test:browser` for Ishara's own browser.
+[docs/develop.md](docs/develop.md) explains the code, how to send a change and how to release a version.
 
 ## Tested so far
 

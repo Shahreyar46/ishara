@@ -1,6 +1,6 @@
 # Linux and Omarchy
 
-The 0.8.0 Linux x64 downloads support **X11** and **Omarchy with Hyprland** on one active display. You can also use the [GNOME desktop portal on Wayland](#gnome-on-wayland) or try a limited local mode on [niri and Sway](#niri-and-sway). Run it as your regular user.
+The Linux x64 download supports **X11** and **Omarchy with Hyprland** on one active display. You can also use the [GNOME desktop portal on Wayland](#gnome-on-wayland) or try a limited local mode on [niri and Sway](#niri-and-sway). Run it as your regular user.
 
 ## 1. Install the desktop tools
 
@@ -23,7 +23,15 @@ For the tray icon, your desktop needs a status notifier host. To save an API key
 
 ## 2. Install Ishara
 
-Download the Linux x64 AppImage or tar.gz archive and `SHA256SUMS` from [Releases](https://github.com/Shahreyar46/ishara/releases). From your downloads folder, verify the file you downloaded.
+The quickest way downloads the AppImage, checks it and puts it in `~/.local/bin/ishara`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.sh | sh
+```
+
+If it doesn’t start, your distribution may lack FUSE 2 (`libfuse2`).
+
+To do it by hand, download the Linux x64 AppImage and `SHA256SUMS` from [Releases](https://github.com/Shahreyar46/ishara/releases). From your downloads folder, verify the file you downloaded.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -31,29 +39,29 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 Check that the exact filename you downloaded shows `OK`. Choose one installation method below.
 
-### AppImage with in-app updates
+### AppImage
 
 Keep the AppImage in a writable directory. Run these commands from that directory.
 
 ```sh
-chmod +x Ishara-0.8.0-linux-x64.AppImage
-./Ishara-0.8.0-linux-x64.AppImage
+chmod +x Ishara-<version>-linux-x64.AppImage
+./Ishara-<version>-linux-x64.AppImage
 ```
 
-Choose **Check for Updates** in the tray or **Settings → Preferences**. You can opt into daily checks on GitHub. Ishara asks before downloading and before restarting. For the Omarchy bindings below, use the full path to the AppImage in place of `ishara`.
+Choose **Check for Updates** in the tray or **Settings → Preferences**. You can opt into daily checks on GitHub. Ishara opens the release page; run the install command again to update. For the Omarchy bindings below, use the full path to the AppImage in place of `ishara`.
 
 ### tar.gz with manual updates
 
-If your distribution can’t run AppImages, unpack the archive and link the executable. For each update, download the new archive and repeat the verification step. If `~/.local/bin/ishara` already exists, check where it points before updating it.
+If your distribution can’t run AppImages, build the archive with `npm ci && npm run dist:linux` in the repository, then unpack it and link the executable. Do the same for each update. If `~/.local/bin/ishara` already exists, check where it points before updating it.
 
 ```sh
 mkdir -p ~/.local/opt ~/.local/bin
-tar -xzf Ishara-0.8.0-linux-x64.tar.gz -C ~/.local/opt
-ln -s ~/.local/opt/Ishara-0.8.0-linux-x64/ishara ~/.local/bin/ishara
+tar -xzf Ishara-<version>-linux-x64.tar.gz -C ~/.local/opt
+ln -s ~/.local/opt/Ishara-<version>-linux-x64/ishara ~/.local/bin/ishara
 ~/.local/bin/ishara
 ```
 
-Keep the executable and its resources together. Add `~/.local/bin` to your desktop session’s `PATH` if needed. To build from source, run `npm ci && npm run dist:linux` in the repository.
+Keep the executable and its resources together. Add `~/.local/bin` to your desktop session’s `PATH` if needed.
 
 ## 3. Set up shortcuts on Omarchy
 
@@ -121,7 +129,7 @@ For a desktop launcher that works while Ishara is closed, save `~/.local/share/a
 Type=Application
 Name=Ishara
 Comment=Control your desktop by voice or text
-Exec=/home/you/Applications/Ishara-0.8.0-linux-x64.AppImage
+Exec=/home/you/Applications/Ishara-<version>-linux-x64.AppImage
 Icon=ishara
 Terminal=false
 ```

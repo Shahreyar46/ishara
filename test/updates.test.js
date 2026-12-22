@@ -1,15 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { Updates, readFeed, feedUrl } = require("../app/updates");
+const { Updates, readRelease, feedUrl } = require("../app/updates");
 const { translate } = require("../app/i18n");
 
 const repo = "sample/app";
 const page = "https://github.com/sample/app/releases/tag/v0.10.1";
-const feed = (tag_name, url = feedUrl(repo)) => {
-  const response = new Response(JSON.stringify({ tag_name }), { status: 200 });
-  Object.defineProperty(response, "url", { value: url });
-  return response;
-};
+const list = "https://github.com/sample/app/releases";
+const feed = (tag, url = list + "/tag/" + tag) => ({ ok: true, url });
 
 function fixture(answers, overrides = {}) {
   const events = [];
@@ -32,25 +29,26 @@ function fixture(answers, overrides = {}) {
   return { client, events, requested };
 }
 
-test("only the tag of a newer release counts, and it decides the page", () => {
-  const read = (data) => readFeed(data, "0.6.2", repo);
-  assert.deepEqual(
-    read({ tag_name: "v0.10.1", html_url: "https://evil.example" }),
-    { version: "0.10.1", page },
-  );
-  assert.equal(read({ tag_name: "v0.6.2" }), undefined);
-  assert.equal(read({ tag_name: "0.5.9" }), undefined);
+test("only a newer release of this repository counts", () => {
+  const read = (address) => readRelease(address, "0.6.2", repo);
+  assert.deepEqual(read(page), { version: "0.10.1", page });
+  assert.equal(read(list + "/tag/v0.6.2"), undefined);
+  assert.equal(read(list + "/tag/0.5.9"), undefined);
+  assert.equal(read(list), undefined, "Nothing is published yet");
   for (const bad of [
-    null,
-    [],
-    {},
-    { tag_name: 1 },
-    { tag_name: "v1.0" },
-    { tag_name: "vv1.0.0" },
-    { tag_name: "v1.0.0-beta" },
-    { tag_name: "v1.0.0/../../evil" },
+    undefined,
+    "",
+    "not a link",
+    list + "/tag/v1.0",
+    list + "/tag/vv1.0.0",
+    list + "/tag/v1.0.0-beta",
+    list + "/tag/v1.0.0/../../evil",
+    list.replace("https", "http") + "/tag/v1.0.0",
+    "https://github.com/evil/app/releases/tag/v1.0.0",
+    "https://github.com.evil.example/sample/app/releases/tag/v1.0.0",
+    "https://evil.example/?" + list + "/tag/v1.0.0",
   ])
-    assert.throws(() => read(bad), JSON.stringify(bad));
+    assert.throws(() => read(bad), String(bad));
 });
 
 test("an update opens its release page only after the person agrees", async () => {

@@ -4,7 +4,21 @@
 
 ## Install
 
-**Download থেকে।** Version প্রকাশ হলে [Releases](https://github.com/Shahreyar46/ishara/releases) এ পাবেন।
+**এক command-এ।** Windows-এ PowerShell খুলে এটা paste করুন:
+
+```powershell
+irm https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.ps1 | iex
+```
+
+Mac (Apple silicon) বা Linux-এ terminal-এ:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.sh | sh
+```
+
+Install-এর আগে file ঠিক আছে কিনা নিজে মিলিয়ে নেয়। Update করতে একই command আবার চালান।
+
+**Download থেকে।** [Releases](https://github.com/Shahreyar46/ishara/releases/latest) থেকে file নামান।
 
 | System              | File                          | প্রথমবার খুলতে                                                            |
 | ------------------- | ----------------------------- | ----------------------------------------------------------------------- |

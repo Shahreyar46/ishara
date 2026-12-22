@@ -1,10 +1,18 @@
 {
   "name": "ishara",
   "productName": "Ishara",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "description": "Control your desktop by voice or text",
   "author": "Shahreyar Shimul",
+  "homepage": "https://github.com/Shahreyar46/ishara",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shahreyar46/ishara.git"
+  },
+  "bin": {
+    "ishara": "bin/install.js"
+  },
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -13,7 +21,6 @@
     "test": "node --test",
     "pack": "npm run servers && electron-builder --dir --config.appId=app.ishara.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Ishara Dev\"",
     "dist": "npm run servers && electron-builder",
-    "share": "npm run dist:win && node scripts/share-zip.js",
     "dist:win": "electron-builder --win nsis --x64 --publish never --config.toolsets.nsis=0.0.0",
     "servers": "node scripts/whisper.js && node scripts/llama.js",
     "whisper": "node scripts/whisper.js",

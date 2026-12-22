@@ -18,11 +18,17 @@ Ishara thinks with ChatGPT or Claude. **ChatGPT needs nothing beforehand** (a fr
 
 ## 2. Install Ishara
 
-1. Unzip the file you were sent (right-click → **Extract All**).
-2. First run **VC_redist.x64.exe** from it. It is a part from Microsoft that voice needs. Press **Install**, then **Close**. If it shows **Repair** and **Uninstall**, you already have it: just press **Close**.
-3. Now double-click **Ishara-…-win-x64-Setup.exe**.
-4. Windows may say **"Windows protected your PC"**. This happens because the installer isn't signed yet. Press **More info**, then **Run anyway**.
-5. Ishara installs by itself and opens. Nothing else to choose.
+1. Press the Windows key, type **PowerShell** and open it.
+2. Paste this line and press Enter:
+
+   ```powershell
+   irm https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.ps1 | iex
+   ```
+
+3. It downloads Ishara (about 180 MB), checks the file and installs it. If Windows asks for permission, that is for a part from Microsoft that voice needs: press **Yes**.
+4. Ishara opens by itself.
+
+**Without PowerShell:** download **Ishara-…-win-x64-Setup.exe** from [Releases](https://github.com/Shahreyar46/ishara/releases/latest) and open it. Windows may say **"Windows protected your PC"**, because the installer isn't signed yet. Press **More info**, then **Run anyway**. If voice doesn't work afterwards, install Microsoft's [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) too.
 
 ## 3. First start
 
@@ -63,7 +69,7 @@ For work that repeats, press **Plan a task** and choose the time.
 
 ## Update or remove
 
-- **Update:** if your copy has update checks, Ishara asks the first time whether it may check for updates once a day. Choose **Keep on**. When a new version is out, a notice appears: press **View release**, download the new Setup.exe from the release page and run it. **Settings → Check for updates** looks at any time. Your employees and settings stay.
+- **Update:** the first time, Ishara asks whether it may check for updates once a day. Choose **Keep on**. When a new version is out, a notice appears. Run the line from part 2 again, or press **View release** and download the new Setup.exe. **Settings → More → Updates → Check now** looks at any time. Your employees and settings stay.
 - **Remove:** Windows **Settings → Apps → Installed apps → Ishara → Uninstall**. Your employees and settings stay in `%APPDATA%\Ishara`. Delete that folder to remove them too.
 
 ## If something goes wrong
@@ -71,9 +77,9 @@ For work that repeats, press **Plan a task** and choose the time.
 | What you see                                                                         | What to do                                                                                                                                                                                              |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "Windows protected your PC"                                                          | **More info → Run anyway**.                                                                                                                                                                             |
-| "Voice needs the Microsoft Visual C++ Runtime", or "That didn’t work" when you speak | Run **VC_redist.x64.exe** from the zip, then close and reopen Ishara. Typing still works.                                                                                                               |
+| "Voice needs the Microsoft Visual C++ Runtime", or "That didn’t work" when you speak | Install [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) from Microsoft, then close and reopen Ishara. Typing still works.                                                                                                               |
 | "That didn’t work" when you type                                                     | Read the short line under it. Check **Settings → Your AI** says "Signed in"; if not, sign in again.                                                                                                     |
-| Still stuck                                                                          | Press Windows key + R, type `%APPDATA%\Ishara` and press Enter. Send **task-times.csv** from there to whoever gave you Ishara. It says what went wrong; no pictures, passwords or AI answers are in it. |
+| Still stuck                                                                          | Press Windows key + R, type `%APPDATA%\Ishara` and press Enter. Send **task-times.csv** from there when you ask for help. It holds your requests and what went wrong; no pictures, passwords or AI answers are in it. |
 | Claude Code missing                                                                  | Do step 1, then restart Ishara.                                                                                                                                                                         |
 | "Sign in to Claude Code first"                                                       | Open PowerShell, type `claude`, sign in.                                                                                                                                                                |
 | Alt + Space does nothing                                                             | Another app uses it. Pick a new shortcut in **Settings**.                                                                                                                                               |

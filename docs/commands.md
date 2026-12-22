@@ -1,4 +1,4 @@
-[← Ishara](../README.md) · [Language guides](languages/README.md) · [Local voice setup](local.md#add-voice-with-whisper)
+[← Ishara](../README.md) · [Local voice setup](local.md#add-voice-with-whisper)
 
 # Local desktop commands
 
@@ -19,10 +19,10 @@ open downloads
 
 - **Typed commands.** Ishara checks the whole phrase before asking a model. Matching commands run directly. For a strict offline test, use **Skip for now** with no provider configured. With a provider connected, a phrase that doesn't match can go to the model. Use **Stop** to end any live sharing session first.
 - **Voice with local Whisper.** With Ollama, Studio, Vercel AI Gateway, DeepSeek, TrustedRouter or an OpenAI-compatible API, Ishara checks the local transcript before requesting a screenshot or asking the vision model. Other requests go to the selected model or gateway. Check [Whisper setup](local.md#add-voice-with-whisper) for supported languages.
-- **ChatGPT with local Whisper.** [Ishara 0.8.0](fast-voice.md) handles exact scrolls, opening known apps and folders, and common navigation shortcuts locally. Try “go to the next tab” or “zoom in”. Recognized numbered selections and workflow requests stay local too. For requests that need ChatGPT, Ishara sends the transcript and a screenshot.
+- **ChatGPT with local Whisper.** Ishara 0.8.0 handles exact scrolls, opening known apps and folders, and common navigation shortcuts locally. Try “go to the next tab” or “zoom in”. Recognized numbered selections and workflow requests stay local too. For requests that need ChatGPT, Ishara sends the transcript and a screenshot.
 - **Other voice connections** process audio through the selected connection. Gemini Live and MiniCPM Live keep receiving audio and screen updates during a session. The latter runs locally. [Privacy details](../SECURITY.md)
 
-Spoken English can include “Hey Ishara”, “Can you”, “Could you” and “please”. For example, try “Hey Ishara, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](languages/README.md).
+Spoken English can include “Hey Ishara”, “Can you”, “Could you” and “please”. For example, try “Hey Ishara, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a translated README.
 
 ## Save and replay a workflow
 

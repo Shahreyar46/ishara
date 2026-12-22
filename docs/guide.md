@@ -4,7 +4,21 @@
 
 ## Install
 
-**From a download.** When a version is published, get it from the person who shared it (a zip with the installer and this guide). Installed copies tell you when a newer version is out.
+**With one command.** On Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.ps1 | iex
+```
+
+On a Mac with Apple silicon or Linux, in a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.sh | sh
+```
+
+It checks the download before it installs anything. Run it again to update.
+
+**From a download.** Get the file from [Releases](https://github.com/Shahreyar46/ishara/releases/latest).
 
 | System               | File                          | First start                                                                     |
 | -------------------- | ----------------------------- | ------------------------------------------------------------------------------- |
@@ -12,7 +26,7 @@
 | macOS, Apple silicon | `Ishara-…-mac-arm64.dmg`      | Open it once, then go to **System Settings → Privacy & Security → Open Anyway** |
 | Linux                | `Ishara-…-linux-x64.AppImage` | Make it executable, then run it                                                 |
 
-The files are not signed yet, which is why the warnings appear. Compare the file with the `SHA256` list next to it if you want to be sure.
+The files are not signed yet, which is why the warnings appear. Compare the file with `SHA256SUMS` next to it if you want to be sure.
 
 **From source.** Install [Node.js 24](https://nodejs.org), then:
 

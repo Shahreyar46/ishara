@@ -1,10 +1,12 @@
 const { translate } = require("./i18n");
-// Installed copies can ask GitHub for the newest published release of this
-// repository, as "owner/name". Empty means updates are off.
-const releases = "";
+// Installed copies ask GitHub for the newest published release of this
+// repository, as "owner/name". A fork that publishes its own builds puts its
+// own name here. Empty means updates are off.
+const releases = "Shahreyar46/ishara";
 const repoPattern = /^[\w-]{1,39}\/[\w.-]{1,100}$/;
-const feedUrl = (repo) =>
-  "https://api.github.com/repos/" + repo + "/releases/latest";
+// GitHub leads from here to the newest release. Its API would allow only 60
+// questions an hour for everyone who shares an internet address.
+const feedUrl = (repo) => "https://github.com/" + repo + "/releases/latest";
 const day = 24 * 60 * 60 * 1000;
 const versionPattern = /^(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})\.(0|[1-9]\d{0,7})$/;
 function newer(a, b) {
@@ -14,27 +16,18 @@ function newer(a, b) {
     if (after[i] !== before[i]) return after[i] > before[i];
   return false;
 }
-function fromGitHub(address) {
-  try {
-    const { protocol, hostname } = new URL(address);
-    return protocol === "https:" && hostname === "api.github.com";
-  } catch {
-    return false;
-  }
-}
-
-// Only the tag of the release is read, such as "v0.2.1". The page is built
-// from it, so a reply can't choose what opens in the browser.
-function readFeed(data, current, repo) {
-  const tag = data?.tag_name;
-  const version = typeof tag === "string" ? tag.replace(/^v/, "") : "";
+// Only the address GitHub leads to is read. It must be a release of this
+// repository, so a reply can't choose what opens in the browser.
+function readRelease(address, current, repo) {
+  const list = "https://github.com/" + repo + "/releases";
+  // Nothing is published yet.
+  if (address === list) return undefined;
+  const [page, tag] = String(address).split(list + "/tag/");
+  const version = page === "" && tag ? tag.replace(/^v/, "") : "";
   if (!versionPattern.test(current) || !versionPattern.test(version))
     throw Error("Unexpected release.");
   if (!newer(version, current)) return undefined;
-  return {
-    version,
-    page: "https://github.com/" + repo + "/releases/tag/" + tag,
-  };
+  return { version, page: address };
 }
 
 class Updates {
@@ -81,12 +74,11 @@ class Updates {
   }
   async latest() {
     const response = await this.request(feedUrl(this.repo), {
-      headers: { Accept: "application/vnd.github+json" },
+      method: "HEAD",
       signal: AbortSignal.timeout(12000),
     });
-    if (!response?.ok || (response.url && !fromGitHub(response.url)))
-      throw Error("Cannot reach GitHub.");
-    return readFeed(JSON.parse(await response.text()), this.current, this.repo);
+    if (!response?.ok) throw Error("Cannot reach GitHub.");
+    return readRelease(response.url, this.current, this.repo);
   }
   async confirm(title, text, action) {
     const accepted = await this.ask({
@@ -155,4 +147,4 @@ class Updates {
     }
   }
 }
-module.exports = { Updates, readFeed, feedUrl };
+module.exports = { Updates, readRelease, feedUrl };

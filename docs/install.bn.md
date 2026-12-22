@@ -18,11 +18,17 @@ Ishara চিন্তা করে ChatGPT বা Claude দিয়ে। **C
 
 ## ২. Ishara ইনস্টল করুন
 
-1. যে zip ফাইল পেয়েছেন সেটা unzip করুন (ডান-ক্লিক → **Extract All**)।
-2. আগে ভেতরের **VC_redist.x64.exe** চালান। এটা Microsoft-এর একটা অংশ, এটা না থাকলে ভয়েস কাজ করে না। **Install** চাপুন, শেষ হলে **Close**। যদি **Repair** আর **Uninstall** দেখায়, তাহলে এটা আগে থেকেই আছে, শুধু **Close** চাপুন।
-3. এবার **Ishara-…-win-x64-Setup.exe** ডাবল-ক্লিক করুন।
-4. Windows **"Windows protected your PC"** দেখাতে পারে। installer এখনো সাইন করা নয় বলে এটা আসে। **More info** চাপুন, তারপর **Run anyway**।
-5. Ishara নিজে থেকেই ইনস্টল হয়ে খুলে যাবে। আর কিছু বাছতে হবে না।
+1. Windows কী চাপুন, **PowerShell** লিখে খুলুন।
+2. এই লাইনটা পেস্ট করে Enter চাপুন:
+
+   ```powershell
+   irm https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.ps1 | iex
+   ```
+
+3. Ishara নামবে (প্রায় ১৮০ MB), ফাইল ঠিক আছে কিনা মিলিয়ে ইনস্টল হবে। Windows অনুমতি চাইলে সেটা ভয়েসের জন্য Microsoft-এর একটা অংশ: **Yes** চাপুন।
+4. Ishara নিজে থেকেই খুলে যাবে।
+
+**PowerShell ছাড়া:** [Releases](https://github.com/Shahreyar46/ishara/releases/latest) থেকে **Ishara-…-win-x64-Setup.exe** নামিয়ে খুলুন। **"Windows protected your PC"** দেখালে **More info**, তারপর **Run anyway** চাপুন; installer এখনো সাইন করা নয় বলে এটা আসে। পরে ভয়েস কাজ না করলে Microsoft-এর [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) ইনস্টল করুন।
 
 ## ৩. প্রথমবার চালু
 
@@ -63,7 +69,7 @@ Microsoft Store থেকে **WhatsApp** ইনস্টল করে সাই
 
 ## আপডেট বা মুছে ফেলা
 
-- **আপডেট:** আপনার কপিতে আপডেট খোঁজা চালু থাকলে প্রথমবার Ishara জিজ্ঞেস করবে দিনে একবার আপডেট খুঁজবে কিনা। **Keep on** চাপুন। নতুন ভার্সন এলে নোটিস আসবে: **View release** চাপুন, release পেজ থেকে নতুন Setup.exe নামিয়ে চালান। **Settings → Check for updates** দিয়েও যেকোনো সময় খোঁজা যায়। এমপ্লয়ি আর সেটিংস থেকে যাবে।
+- **আপডেট:** প্রথমবার Ishara জিজ্ঞেস করবে দিনে একবার আপডেট খুঁজবে কিনা। **Keep on** চাপুন। নতুন ভার্সন এলে নোটিস আসবে। তখন ২ নম্বর ধাপের লাইনটা আবার চালান, অথবা **View release** চেপে নতুন Setup.exe নামান। **Settings → More → Updates → Check now** দিয়ে যেকোনো সময় খোঁজা যায়। এমপ্লয়ি আর সেটিংস থেকে যাবে।
 - **মুছে ফেলা:** Windows **Settings → Apps → Installed apps → Ishara → Uninstall**। এমপ্লয়ি আর সেটিংস `%APPDATA%\Ishara` ফোল্ডারে থেকে যায়। সেগুলোও মুছতে চাইলে ফোল্ডারটা ডিলিট করুন।
 
 ## সমস্যা হলে
@@ -71,7 +77,7 @@ Microsoft Store থেকে **WhatsApp** ইনস্টল করে সাই
 | যা দেখছেন                                                                     | যা করবেন                                                                                                                                                                                            |
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "Windows protected your PC"                                                   | **More info → Run anyway**।                                                                                                                                                                         |
-| "Voice needs the Microsoft Visual C++ Runtime" বা কথা বললে "That didn’t work" | zip-এর **VC_redist.x64.exe** চালান, তারপর Ishara বন্ধ করে আবার খুলুন। লিখে কাজ দেওয়া তখনো চলে।                                                                                                         |
+| "Voice needs the Microsoft Visual C++ Runtime" বা কথা বললে "That didn’t work" | Microsoft-এর [VC_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) ইনস্টল করুন, তারপর Ishara বন্ধ করে আবার খুলুন। লিখে কাজ দেওয়া তখনো চলে।                                                                                                         |
 | "That didn’t work" (লিখে দিলেও)                                               | নিচের ছোট লেখাটা পড়ুন। **Settings → Your AI**-তে AI "Signed in" আছে কিনা দেখুন; না থাকলে আবার sign in করুন।                                                                                            |
 | কিছুতেই ঠিক না হলে                                                             | Windows কী + R চেপে `%APPDATA%\Ishara` লিখে Enter চাপুন। ভেতরের **task-times.csv** ফাইলটা যিনি Ishara দিয়েছেন তাঁকে পাঠান। কী ভুল হয়েছিল সেটা ওতে লেখা থাকে; কোনো ছবি, পাসওয়ার্ড বা AI-এর উত্তর থাকে না। |
 | Claude Code পাওয়া যাচ্ছে না                                                    | ১ নম্বর ধাপ করুন, তারপর Ishara আবার চালু করুন।                                                                                                                                                          |
