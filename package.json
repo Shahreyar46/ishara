@@ -21,7 +21,7 @@
     "test": "node --test",
     "pack": "npm run servers && electron-builder --dir --config.appId=app.ishara.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Ishara Dev\"",
     "dist": "npm run servers && electron-builder",
-    "dist:win": "electron-builder --win nsis --x64 --publish never --config.toolsets.nsis=0.0.0",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
     "servers": "node scripts/whisper.js && node scripts/llama.js",
     "whisper": "node scripts/whisper.js",
     "test:whisper": "node scripts/check-whisper.js",
@@ -167,7 +167,7 @@
     ],
     "compression": "normal",
     "toolsets": {
-      "nsis": "1.2.1"
+      "nsis": "0.0.0"
     },
     "nsis": {
       "oneClick": true,
