@@ -1,7 +1,7 @@
-name: Mac
+name: Intel Mac
 on:
   push:
-    branches: ["probe/**"]
+    branches: ["probe/intel"]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15, macos-26]
+        os: [macos-15-intel]
     env:
       RUNNER_IMAGE: ${{ matrix.os }}
     steps:
@@ -29,10 +29,10 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: |
-          npx electron-builder --mac --arm64 --config.mac.identity=- --publish never > build.log 2>&1 || { tail -40 build.log; echo "::error title=Build::$(tail -8 build.log | tr '\n' ' ')"; exit 1; }
+          npx electron-builder --mac zip --x64 --config.mac.identity=- --publish never > build.log 2>&1 || { tail -40 build.log; echo "::error title=Build::$(tail -8 build.log | tr '\n' ' ')"; exit 1; }
       - name: Install and use it
         run: |
-          ditto -xk dist/*-mac-arm64.zip /Applications
+          ditto -xk dist/*-mac-x64.zip /Applications
           codesign --verify --deep --strict /Applications/Ishara.app 2> sign.log || { echo "::error title=Signature::$(tr '\n' ' ' < sign.log)"; exit 1; }
           echo "::notice title=Signature::valid"
           node scripts/try-installed.js /Applications/Ishara.app/Contents/MacOS/Ishara
