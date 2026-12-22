@@ -104,3 +104,7 @@ jobs:
           } > ../notes.md
           gh release create "$GITHUB_REF_NAME" ./* --draft --verify-tag --title "Ishara $version" --notes-file ../notes.md --generate-notes
           gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+  try:
+    name: Try it
+    needs: publish
+    uses: ./.github/workflows/try-install.yml

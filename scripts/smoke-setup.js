@@ -136,7 +136,11 @@ module.exports = async function checkSetup({
     await run('go("voice")');
     await title("Set up your voice");
   }
-  await run('view.querySelector(".foot .link").click()');
+  // Linux has no built-in voice yet, so typing is the only way on there.
+  if (await run('prefs.platform === "linux" && !prefs.packagedVoice')) {
+    assert.equal(await run('$("next").textContent'), "Type for now");
+    await next();
+  } else await run('view.querySelector(".foot .link").click()');
   await title("Allow what Ishara needs");
   assert.equal(await run("prefs.voice"), false);
   assert.equal(

@@ -1107,6 +1107,7 @@ app
     console.log("Live PCM rates and Stop passed");
     // Access that was taken away shows up when Settings opens again.
     if (process.platform === "darwin") {
+      Object.assign(access, { input: true, microphone: "granted" });
       ipcMain.removeHandler("settings");
       ipcMain.handle("settings", async () => ({
         ...stored,

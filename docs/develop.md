@@ -156,6 +156,8 @@ npm run dist:win   # the Setup.exe lands in dist/
 
 GitHub then runs the tests, builds the Windows, Mac and Linux files and publishes them with `SHA256SUMS` ([downloads.yml](../.github/workflows/downloads.yml)). It stops if a test fails or the tag differs from the version. From then on the install commands give people this version, and installed copies tell people about it within a day.
 
+After publishing, fresh Windows, Mac and Linux computers at GitHub install the release with the commands from the README, open it, update it and check that an older copy is told about it ([try-install.yml](../.github/workflows/try-install.yml)). Look there for a red cross before you tell people about a version.
+
 To build without publishing, run the **Release** workflow by hand under **Actions**.
 
 **In a fork,** put your own `owner/name` in `releases` in `app/updates.js` and in `install.ps1` and `install.sh`. Otherwise your copies look for updates here.
