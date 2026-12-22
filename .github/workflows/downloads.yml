@@ -42,7 +42,9 @@ jobs:
           - os: windows-latest
             args: --win nsis --x64
           - os: macos-latest
-            args: --mac --arm64
+            # Without a certificate the app still needs a signature of its own,
+            # or macOS sees changed files and may refuse to open it.
+            args: --mac --arm64 --config.mac.identity=-
           - os: ubuntu-22.04
             args: --linux AppImage --x64 --config.appImage.artifactName='Ishara-${version}-linux-x64.${ext}'
     runs-on: ${{ matrix.os }}
@@ -118,7 +120,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           ditto -xk files/*-mac-arm64.zip /Applications
-          codesign --verify --deep /Applications/Ishara.app
+          codesign --verify --deep --strict /Applications/Ishara.app 2> sign.log || { echo "::error title=Signature::$(tr '\n' ' ' < sign.log)"; exit 1; }
           node scripts/try-installed.js /Applications/Ishara.app/Contents/MacOS/Ishara
       - name: Install and use it on Linux
         if: runner.os == 'Linux'
