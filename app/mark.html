@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Ishara</title>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="mark.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="dmark-body" x1="0" y1="0" x2="0.3" y2="1">
+          <stop class="dmark-a" offset="0" />
+          <stop class="dmark-b" offset="0.5" />
+          <stop class="dmark-c" offset="1" />
+        </linearGradient>
+        <radialGradient id="dmark-gloss" cx="0.35" cy="0.25" r="0.7">
+          <stop class="dmark-w" offset="0" stop-opacity="0.85" />
+          <stop class="dmark-w" offset="0.45" stop-opacity="0.15" />
+          <stop class="dmark-w" offset="1" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="dmark-rim" x1="0" y1="0" x2="0" y2="1">
+          <stop class="dmark-w" offset="0" stop-opacity="0.9" />
+          <stop class="dmark-w" offset="0.6" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="dmark" id="mark" data-mood="idle">
+      <span class="dmark-ring"></span>
+      <div class="dmark-float" id="float">
+        <button class="dmark-x" id="hide" type="button" tabindex="-1">
+          <svg viewBox="0 0 10 10" aria-hidden="true">
+            <path d="M1 1l8 8M9 1l-8 8" />
+          </svg>
+        </button>
+        <div class="dmark-shadow">
+          <button class="dmark-coin" id="coin" type="button" tabindex="-1">
+            <svg class="dmark-face" viewBox="0 0 128 128" aria-hidden="true">
+              <rect
+                class="dmark-body"
+                x="10"
+                y="10"
+                width="108"
+                height="108"
+                rx="32"
+              />
+              <rect
+                class="dmark-gloss"
+                x="10"
+                y="10"
+                width="108"
+                height="108"
+                rx="32"
+              />
+              <rect
+                class="dmark-rim"
+                x="11"
+                y="11"
+                width="106"
+                height="106"
+                rx="31"
+              />
+              <g class="dmark-bars">
+                <rect x="26" y="56" width="7" height="18" rx="3.5" />
+                <rect x="37" y="46" width="7" height="38" rx="3.5" />
+                <rect x="48" y="36" width="7" height="58" rx="3.5" />
+              </g>
+              <path
+                class="dmark-arrow"
+                d="M62 38l40 33-16 2 10 20-8 4-10-20-13 12z"
+              />
+              <path class="dmark-check" d="M38 66l18 18 34-38" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="i18n.js"></script>
+    <script src="mark-motion.js"></script>
+    <script src="mark.js"></script>
+  </body>
+</html>

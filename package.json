@@ -1,0 +1,197 @@
+{
+  "name": "ishara",
+  "productName": "Ishara",
+  "version": "0.2.4",
+  "private": true,
+  "description": "Control your desktop by voice or text",
+  "author": "Shahreyar Shimul",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "cli": "node bin/ishara-cli.js",
+    "race": "node scripts/race.js",
+    "test": "node --test",
+    "pack": "npm run servers && electron-builder --dir --config.appId=app.ishara.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Ishara Dev\"",
+    "dist": "npm run servers && electron-builder",
+    "share": "npm run dist:win && node scripts/share-zip.js",
+    "dist:win": "electron-builder --win nsis --x64 --publish never --config.toolsets.nsis=0.0.0",
+    "servers": "node scripts/whisper.js && node scripts/llama.js",
+    "whisper": "node scripts/whisper.js",
+    "test:whisper": "node scripts/check-whisper.js",
+    "test:llama": "node scripts/check-llama.js",
+    "smoke": "node scripts/start.js scripts/smoke.js",
+    "check": "prettier --check app scripts test design/*.html design/*.json package.json && node --test",
+    "design": "node scripts/design.js",
+    "design:screens": "node scripts/start.js scripts/design-screens.js",
+    "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Ishara-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
+    "test:gnome": "node scripts/start.js scripts/check-gnome.js",
+    "test:gemini": "node scripts/check-gemini.js",
+    "test:local": "node scripts/start.js scripts/check-local.js",
+    "test:chrome": "node scripts/check-chrome.js",
+    "test:browser": "electron scripts/check-browser.js",
+    "test:scroll": "node scripts/start.js scripts/check-scroll.js",
+    "verify:mac": "bash scripts/verify-mac.sh",
+    "test:real": "node scripts/start.js scripts/e2e.js",
+    "voice": "node scripts/voice-ready.js"
+  },
+  "build": {
+    "appId": "app.ishara.desktop",
+    "files": [
+      "app/**",
+      "assets/**",
+      "!node_modules/@tesseract.js-data/eng/4.0.0/**"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "extraResources": [
+        {
+          "from": "vendor/whisper/mac-${arch}",
+          "to": "whisper",
+          "filter": [
+            "whisper-server",
+            "ggml-base-q5_1.bin",
+            "LICENSE"
+          ]
+        },
+        {
+          "from": "vendor/llama/mac-${arch}",
+          "to": "llama",
+          "filter": [
+            "llama-server",
+            "LICENSE"
+          ]
+        }
+      ],
+      "target": [
+        "zip",
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "packaging/entitlements.mac.plist",
+      "entitlementsInherit": "packaging/entitlements.mac.plist",
+      "signIgnore": [
+        "\\.(pak|bin|dat|car|asar|icns)$"
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Ishara listens while voice control is active."
+      },
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/@koromix/koffi-win32-*/**",
+        "!node_modules/@koromix/koffi-linux-*/**"
+      ]
+    },
+    "win": {
+      "extraResources": [
+        {
+          "from": "vendor/whisper/win-${arch}",
+          "to": "whisper",
+          "filter": [
+            "whisper-server.exe",
+            "whisper-server-compat.exe",
+            "ggml-base-q5_1.bin",
+            "LICENSE",
+            "whisper.dll",
+            "ggml.dll",
+            "ggml-base.dll",
+            "ggml-cpu.dll"
+          ]
+        },
+        {
+          "from": "vendor/llama/win-${arch}",
+          "to": "llama",
+          "filter": [
+            "llama-server.exe",
+            "LICENSE"
+          ]
+        }
+      ],
+      "signExts": [
+        ".node",
+        "dxcompiler.dll",
+        "ffmpeg.dll",
+        "_wer.dll",
+        "vk_swiftshader.dll",
+        "vulkan-1.dll"
+      ],
+      "target": [
+        "zip",
+        "nsis"
+      ],
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/@koromix/koffi-darwin-*/**",
+        "!node_modules/@koromix/koffi-linux-*/**"
+      ]
+    },
+    "icon": "assets/icon.png",
+    "afterPack": "./scripts/verify-package.js",
+    "linux": {
+      "asarUnpack": [
+        "app/gnome-portal.py"
+      ],
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Utility",
+      "executableName": "ishara",
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/koffi/**",
+        "!node_modules/@koromix/**"
+      ],
+      "extraResources": [
+        "packaging/omarchy/ishara.lua",
+        "assets/icon.png"
+      ]
+    },
+    "artifactName": "Ishara-${version}-${os}-${arch}.${ext}",
+    "extraResources": [
+      "LICENSE"
+    ],
+    "compression": "normal",
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "packElevateHelper": false,
+      "artifactName": "Ishara-${version}-win-${arch}-Setup.exe"
+    }
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "marked": "18.4.1",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "electron-updater": "6.8.11",
+    "koffi": "^3.5.0",
+    "tesseract-wasm": "0.11.0",
+    "ws": "^8.23.2"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "@electron/asar": "$@electron/asar",
+    "tar": "8.1.8",
+    "minimatch@>=7": "11.0.13",
+    "semver@7": "7.8.6"
+  }
+}

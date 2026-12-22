@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Ishara Cursor</title>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      svg {
+        display: block;
+        filter: drop-shadow(0 2px 3px var(--color-shadow));
+        height: 48px;
+        overflow: visible;
+        width: 48px;
+      }
+      path {
+        fill: var(--color-accent);
+        stroke: var(--color-primary);
+        stroke-linejoin: round;
+        stroke-width: 2.5;
+      }
+      circle {
+        fill: none;
+        opacity: 0;
+        stroke: var(--color-ice);
+        stroke-width: 3;
+      }
+      .press circle {
+        animation: press 420ms var(--ease-out);
+      }
+      @keyframes press {
+        from {
+          opacity: 1;
+          r: 2px;
+        }
+        to {
+          opacity: 0;
+          r: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .press circle {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The tip sits at 12, 12, where cursor.js puts the target. -->
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="12" cy="12" r="2" />
+      <path d="M12 12 36 21 25.500 25.500 21 36Z" />
+    </svg>
+    <script src="cursor-page.js"></script>
+  </body>
+</html>

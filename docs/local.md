@@ -1,0 +1,110 @@
+# Run Ishara locally
+
+If you want to say “scroll down” or point to a button without a cloud account, start with **Ollama and Whisper**. If you already use [Studio](#studio), load a vision model there and skip Ollama. On Apple silicon you can also serve one with **Rapid-MLX** and connect through the OpenAI-compatible API. For live questions about a changing screen, try **MiniCPM Live**.
+
+Once the models are downloaded, all of these routes can run with the internet disconnected. There’s no API key or per-minute charge. The local servers run separately from Ishara. Choose one route and follow its setup below.
+
+## Ollama
+
+1. Install [Ollama](https://ollama.com/download), disable its cloud features and start it. Keep the server on this computer.
+2. Run `ollama pull qwen3-vl:2b-instruct`. This was the quickest model in my [pointing test](latency.md#local-models).
+3. Open **Settings → Connection** in Ishara. Select **Ollama**, choose the installed model, and save. Try `point to the mute button` while the call controls are visible. This phrasing draws a label. It won’t click a guessed coordinate.
+
+Ishara checks the model’s local metadata and vision support before sending an image. A text-only model, a cloud tag or an alias that points to a remote model won’t work. For speech, add Whisper below.
+
+I’d try [Qwen3-VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct) first. It placed the marker inside all seven controls in my [screenshot test](latency.md#pointing-at-controls). [4B Instruct](https://ollama.com/library/qwen3-vl:4b-instruct) matched that result and took longer. Gemma 3 4B found one of seven. Check the labels in your own apps before asking a model to click. These results cover seven images and say little about longer tasks.
+
+## Studio
+
+1. Open Studio on Mac or Windows. Load a model that accepts pictures. I tested **Qwen4 35B-A3B 4-bit** on Apple silicon. Leave network sharing off.
+2. Keep the local API on port `8080`. In Ishara choose **Studio** and refresh the list. Check that you see the model you loaded. If you change models in Studio, refresh here too.
+3. Save and try `highlight the Save button`. For a first test, use a window with sample data.
+
+For fast responses, keep Qwen4 in memory if it fits. In the latest Studio source the 10 GB Memory Saver preset can also read screenshots with compatible Qwen4 weights. It was much slower on my Mac. The 5 GB preset is for text. With Studio 0.6.0, switch Memory Saver off for images.
+
+## Rapid-MLX
+
+1. On a Mac with Apple silicon, install [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) with `pip install rapid-mlx` and run `rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000`. Official Rapid-MLX builds send anonymous usage metadata by default; `--no-telemetry` turns that off for this run only, without changing your saved preference, so screenshots and requests stay on your Mac. This Qwen3.5 model reads screenshots and returns tool calls. With `--port` set, the server exits instead of moving to another port when 8000 is busy, so check that startup succeeded and that `http://127.0.0.1:8000/v1/models` lists the model before you continue. If you pick another port, use it in the base URL and the models URL below.
+2. In Ishara open **Settings → Connection** and choose **OpenAI-compatible API**. Set the base URL to `http://127.0.0.1:8000/v1` and the model to `mlx-community/Qwen3.5-4B-MLX-4bit`, the ID listed at `http://127.0.0.1:8000/v1/models`. Leave the key blank.
+3. Save and try `highlight the Save button`. For a first test, use a window with sample data.
+
+## Follow-up questions about the conversation
+
+After an answer, try “What did I just ask?” or “No, I meant the second suggestion. Why is it faster?” In English, Ishara can answer explicit questions about the conversation and corrections using the recent dialogue without adding a new screenshot or control labels. It keeps up to four exchanges while the same client is open. A question like “Which button is selected?” still uses a fresh screen.
+
+This applies to text in Ollama, Studio, Vercel AI Gateway, OpenRouter API, TrustedRouter API and compatible gateways, including speech transcribed locally by Whisper. It does not change live video or native audio connections. The selected provider still receives the question and conversation history.
+
+## Add voice with Whisper
+
+**After 0.8.0, the macOS and Windows apps include Whisper.** There’s nothing to install or start. Ishara runs it when you first use voice, stops it when you quit and keeps your audio on this computer. New ChatGPT connections use it by default. If you turned local speech off before, open **Settings → Connection** and choose **Recognize speech on this computer**.
+
+The rest of this section is for Linux, Ishara 0.8.0 and earlier, or running your own server. Set `ISHARA_WHISPER_PORT` to use your server in place of the included one, for example to try the larger `small` model.
+
+Build `whisper-server` from [whisper.cpp](https://github.com/ggml-org/whisper.cpp). You’ll need Git, CMake and a C++ toolchain.
+
+```sh
+git clone https://github.com/ggml-org/whisper.cpp.git
+cd whisper.cpp
+cmake -B build
+cmake --build build --config Release --target whisper-server
+sh ./models/download-ggml-model.sh base
+./build/bin/whisper-server --host 127.0.0.1 --port 8178 --model models/ggml-base.bin
+```
+
+This downloads the multilingual `base` model (148 MB). On Windows the program is `build\bin\Release\whisper-server.exe`.
+
+Start with `base` for faster transcription, especially on a CPU. If Whisper often mishears short commands, try `small` (488 MB). In the [12-command test](benchmarks/whisper.md), `small` matched 10 shortcuts and `base` matched 8. Your microphone, language and hardware can change the result.
+
+To switch, stop the server, run `sh ./models/download-ggml-model.sh small`, then start it again with `--model models/ggml-small.bin`.
+
+Leave the server running. In Ishara, choose **Settings → Connection** and select Ollama, Studio, Vercel AI Gateway, DeepSeek API, TrustedRouter API or OpenAI-compatible API. For ChatGPT, turn on **Use local Whisper for voice** in [Ishara 0.7.0 or later](../README.md#download). Click **Refresh** and look for **Whisper ready**. Set **Language** for short requests, or use **Automatic** for language detection. If Whisper has no language code for your choice, use text or a voice provider that understands it.
+
+Allow microphone access and try “scroll down” in a test window. With Ollama and Studio, requests that need vision go to the local model. With Vercel AI Gateway, the transcript and screenshot go to Vercel and the selected provider. With DeepSeek, they go to DeepSeek. With TrustedRouter, they go to TrustedRouter and the model provider. With an [OpenAI-compatible API](../SECURITY.md#custom-gateways), they go to your configured URL.
+
+**If a spoken command feels slow**, try typing the same [built-in command](commands.md) first. A match like “scroll down” runs locally. If Whisper hears different words, Ishara may ask the vision model instead. With a cloud model, an action and a follow-up check of the updated screen can take two network round trips after transcription.
+
+Whisper can mishear you. A spoken command can click or type as soon as it’s recognized. Stay at the keyboard and use **Stop** to end listening.
+
+**If voice seems stuck**, press **Stop** and type `label Hello`. If the label appears, check **Whisper ready** and try speaking again. In source builds after 0.8.0, the bar shows **Starting mic…** until the first audio arrives. Check for a microphone permission prompt if it stays there.
+
+If the microphone disconnects or stops delivering audio for five seconds, Ishara ends the session and releases screen sharing. A quiet room is fine. If Whisper receives audio but can’t recognize a command, Ishara keeps listening and lets you try again or type it.
+
+If starting voice fails, the bar distinguishes an unreachable Whisper server, a timeout and a service that did not report ready. The `127.0.0.1` address is on your computer, not a download link. Choose **Local setup guide** for installation instructions or **Refresh** to check only Whisper’s `/health` endpoint. Refresh does not start listening or capture your screen. When Whisper is ready, press the microphone to start, or keep typing.
+
+On Windows, if the bar keeps focus when voice starts, Ishara briefly hides it and shows it again without activating it. If Ishara cannot confirm that focus returned to the intended window, it pauses before opening the microphone. Select the target window and try again. Returning to the bar during a command still pauses it.
+
+### Using Whisper with a ChatGPT subscription
+
+Sign in through Codex and choose a vision model. With local Whisper enabled, it doesn’t need native audio support. You don’t need Ollama or a local vision model. Save your changes, start listening and try “scroll down”, “a little more” or “new tab”. These commands run locally without sending a screenshot. Try “what does this error mean?” and ChatGPT receives the transcript and screen image. Your usual plan limits apply.
+
+Whisper can start transcribing a short command during the pause at the end. If you continue speaking before the pause ends, Ishara discards that attempt. Press Escape to stop. If Whisper goes offline, you can still type. Restart the server and click **Refresh** to use voice again. Changing the speech setting clears **Listen automatically on launch** until you choose it again.
+
+[See my setup with Terra and rerun the scroll benchmark](fast-voice.md#run-the-test).
+
+## MiniCPM Live
+
+MiniCPM-o 4.5 takes both microphone audio and images. It works on its own, without Whisper, Ollama or a second language model. MiniCPM Live answers in text. Its replies can’t click or type. You can still type [built-in commands](../README.md#local-commands) yourself.
+
+From a checkout of the Studio source, run these commands.
+
+```sh
+npm run setup:ishara -- minicpm
+npm run ishara -- minicpm --memory-saver
+```
+
+The model files total about 6.8 GB. Allow extra space for the build. For repeated sessions you can omit `--memory-saver` to keep the model loaded between connections. In a current source build of Studio, **Settings → Advanced → Ishara** also has Load and Unload controls for both servers. Choose one way to start each server.
+
+Choose **MiniCPM Live** in Ishara and start listening. Ask “What color is the button now?” as you switch windows. Ishara sends one second of audio and one JPEG at a time, including during silence. **Stop** closes the session. In Memory Saver this releases the model. Stop the terminal server with Ctrl+C when you’re finished.
+
+## Local services and privacy
+
+| Service         | Default address   | Port override in Ishara |
+| --------------- | ----------------- | ----------------------- |
+| Ollama          | `127.0.0.1:11434` | `ISHARA_OLLAMA_PORT`    |
+| Studio | `127.0.0.1:8080`  | `ISHARA_STUDIO_PORT`    |
+| Whisper         | `127.0.0.1:8178`  | `ISHARA_WHISPER_PORT`   |
+| MiniCPM         | `127.0.0.1:9060`  | `ISHARA_MINICPM_PORT`   |
+
+Overrides change the client port only. Use trusted local services. Loopback keeps traffic on this computer, but other programs on it could impersonate a service. Ishara rejects redirects and requires Studio’s restricted MiniCPM build. That server uses temporary media files. An interrupted process can leave files behind. [Read the privacy notes](../SECURITY.md) before sharing a sensitive window.
+
+If the model list is empty, start the server and refresh the connection. If you see **Text only**, check Whisper. For MiniCPM, unload other large models and give the first connection time to load the weights. No local route automatically falls back to a cloud provider.

@@ -1,0 +1,1387 @@
+/* Ishara's own window: the rail, the list beside the page (Ishara and the team, or Settings' sections), and the page. See design/COMPONENTS.md, “Home window”. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+html {
+  background: var(--color-surface-bottom);
+  color-scheme: dark;
+}
+html[data-look="day"] {
+  color-scheme: light;
+}
+body {
+  background: var(--surface);
+}
+.hwin {
+  display: grid;
+  grid-template-columns: 64px minmax(200px, 248px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+.hwin.nolist {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+.cap {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}
+.hd2 {
+  font-size: var(--size-heading);
+  font-weight: 630;
+  letter-spacing: -0.015em;
+}
+
+/* The rail: sections. It is also where the window is dragged. */
+.home-rail {
+  align-items: center;
+  -webkit-app-region: drag;
+  background: var(--color-surface-bottom);
+  border-right: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 0 16px;
+}
+.mac .home-rail {
+  padding-top: 44px;
+}
+.home-logo {
+  height: 34px;
+  margin-bottom: 20px;
+  width: 34px;
+}
+.home-nav {
+  -webkit-app-region: no-drag;
+  border-radius: var(--radius-tile);
+  color: var(--color-text-2);
+  display: grid;
+  height: 44px;
+  place-items: center;
+  position: relative;
+  transition:
+    background var(--motion-quick) var(--ease-out),
+    color var(--motion-quick) var(--ease-out);
+  width: 44px;
+}
+.home-nav span {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.home-nav svg {
+  fill: none;
+  height: 22px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  width: 22px;
+}
+.home-nav:hover {
+  background: var(--color-fill);
+}
+.home-nav[aria-current="page"] {
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text);
+  font-weight: 600;
+}
+.home-nav:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 2px;
+}
+.home-rail .sp {
+  flex: 1;
+}
+
+/* The team. */
+.home-list {
+  background: var(--color-surface-bottom);
+  border-right: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden auto;
+  padding: 20px 12px;
+}
+.home-list header {
+  -webkit-app-region: drag;
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px 12px;
+}
+.home-hire {
+  -webkit-app-region: no-drag;
+  background: var(--color-fill);
+  border-radius: var(--radius-pill);
+  font-size: var(--size-label);
+  font-weight: 600;
+  height: 34px;
+  padding: 0 16px;
+}
+.home-hire:hover {
+  background: var(--color-fill-hover);
+}
+#team-list {
+  display: grid;
+  gap: 4px;
+}
+.home-person {
+  align-items: center;
+  border-radius: var(--radius-tile);
+  column-gap: 12px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  min-width: 0;
+  padding: 12px 8px;
+  text-align: left;
+  width: 100%;
+}
+.home-person:hover {
+  background: var(--color-fill);
+}
+.home-person[aria-selected="true"] {
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.home-person b {
+  font-weight: 630;
+}
+.home-person .who {
+  display: grid;
+  min-width: 0;
+}
+.home-person .who > b,
+.home-person .who > span,
+.home-person .last {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-person .last {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  grid-column: 2 / 4;
+  margin-top: 4px;
+}
+.home-person time {
+  color: var(--color-text-3);
+  font-size: var(--size-caption);
+  font-variant-numeric: tabular-nums;
+}
+/* Settings: its sections sit in the list, the chosen one fills the page. */
+.home-person.sec {
+  grid-template-columns: 1fr;
+}
+.cap.warn {
+  color: var(--color-warn);
+}
+.home-pane {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+}
+.home-pane .home-top {
+  gap: 4px;
+}
+.home-pane .rnd {
+  -webkit-app-region: no-drag;
+}
+.home-h {
+  font-size: var(--size-heading);
+  font-weight: 630;
+  letter-spacing: -0.012em;
+}
+.home-h:focus {
+  outline: none;
+}
+.home-set {
+  max-width: 600px;
+  min-width: 0;
+  padding: 0 4px;
+}
+.home-face {
+  background: linear-gradient(
+    155deg,
+    var(--face, var(--color-ok)),
+    var(--color-sky)
+  );
+  border-radius: 50%;
+  color: var(--color-on-light);
+  display: grid;
+  font-weight: 640;
+  height: 36px;
+  place-items: center;
+  width: 36px;
+}
+.home-face.clock {
+  background: var(--color-fill-hover);
+  color: var(--color-text);
+}
+.home-list .quiet,
+.home-list .problem {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  padding: 4px 8px;
+}
+.home-list .problem {
+  color: var(--color-warn);
+}
+.home-list .two {
+  margin-top: var(--space-3);
+}
+
+/* The main column: what is happening, then the field. */
+.home-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 24px 20px;
+}
+.home-canvas > #page,
+.home-canvas > .home-ask {
+  margin-inline: auto;
+  max-width: 760px;
+  width: 100%;
+}
+.home-top {
+  -webkit-app-region: drag;
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-height: 34px;
+}
+.win .home-top {
+  padding-right: 140px;
+}
+/* Which AI works for you, at the right of the top line. */
+.home-brain {
+  align-items: center;
+  background: var(--color-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-2);
+  display: flex;
+  font-size: var(--size-caption);
+  gap: 6px;
+  height: 30px;
+  margin-left: auto;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.home-brain[hidden] {
+  display: none;
+}
+.home-brain b {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.home-state {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  gap: 8px;
+}
+.home-state .st {
+  height: 16px;
+  width: 16px;
+}
+.home-state .st.ok::after {
+  border-width: 0 0 1.8px 1.8px;
+  height: 3.5px;
+  width: 6px;
+}
+.home-state .st.go {
+  mask: radial-gradient(circle, transparent 4.5px, black 5px);
+}
+.home-state .st.no::after {
+  width: 7px;
+}
+#page {
+  display: grid;
+  gap: 12px;
+  overflow: hidden auto;
+  min-width: 0;
+  flex: 1;
+  align-content: start;
+}
+.home-card {
+  background: var(--color-raised);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+.home-card h2 {
+  font-size: var(--size-heading);
+  font-weight: 630;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.home-note {
+  color: var(--color-text);
+  font-size: var(--size-body);
+  line-height: 1.45;
+}
+.home-steps {
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+.home-step {
+  align-items: center;
+  display: grid;
+  font-size: var(--size-label);
+  gap: 8px;
+  grid-template-columns: 20px 36px 1fr auto;
+  min-height: 36px;
+}
+.home-step + .home-step {
+  border-top: 1px solid var(--color-line);
+}
+.home-step .st {
+  height: 20px;
+  width: 20px;
+}
+.home-step .st.ok::after {
+  border-width: 0 0 2px 2px;
+  height: 4px;
+  width: 8px;
+}
+.home-step .st.go {
+  mask: radial-gradient(circle, transparent 6.5px, black 7px);
+}
+.home-step .n,
+.home-step .s {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.home-step span:nth-child(3) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.home-total {
+  align-items: center;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  font-weight: 600;
+  gap: 8px;
+  padding-top: 12px;
+}
+.home-total .st {
+  height: 20px;
+  width: 20px;
+}
+.home-total .st.ok::after {
+  border-width: 0 0 2px 2px;
+  height: 4px;
+  width: 8px;
+}
+.home-total b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+  margin-left: auto;
+}
+.home-card .two {
+  margin-top: 0;
+}
+.home-meta {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.home-reports {
+  background: var(--color-raised);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  display: grid;
+  padding: 12px 20px 8px;
+}
+.home-reports header {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+.home-reports h3 {
+  color: var(--color-text-2);
+  font-size: var(--size-label);
+  font-weight: 630;
+}
+.home-report {
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr auto;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 0;
+  text-align: left;
+  width: 100%;
+}
+.home-report:hover {
+  color: var(--color-text);
+}
+.home-report > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-report time {
+  color: var(--color-text-3);
+  font-size: var(--size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.empty {
+  color: var(--color-text-2);
+}
+.home-start {
+  display: grid;
+  gap: 24px;
+}
+.home-hello {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 32px 0 8px;
+  text-align: center;
+}
+.home-hello img {
+  height: 48px;
+  margin-bottom: 8px;
+  width: 48px;
+}
+.home-hello h1 {
+  color: var(--color-text);
+  font-size: var(--size-title);
+  font-weight: 640;
+  letter-spacing: -0.022em;
+}
+.home-hello p {
+  color: var(--color-text-2);
+  font-size: var(--size-body);
+}
+.home-ideas {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.home-idea {
+  align-content: start;
+  background: var(--color-raised);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text);
+  display: grid;
+  font-size: var(--size-label);
+  gap: 12px;
+  line-height: 1.4;
+  min-height: 104px;
+  padding: 16px;
+  text-align: left;
+  transition: box-shadow var(--motion-quick) var(--ease-out);
+}
+.home-idea:hover {
+  box-shadow: inset 0 0 0 1px var(--color-outline);
+}
+.home-idea:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 2px;
+}
+.home-idea svg {
+  color: var(--color-text-2);
+  fill: none;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 20px;
+}
+.empty button {
+  color: inherit;
+  display: block;
+  font-size: var(--size-label);
+  padding: 6px 0;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--color-fill-hover);
+  text-underline-offset: 3px;
+}
+.empty button:hover {
+  color: var(--color-text);
+}
+.answer {
+  color: var(--color-text);
+}
+
+/* The field. */
+.home-ask {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+.home-modes {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+#mode .seg {
+  flex-wrap: nowrap;
+}
+#mode .seg button {
+  font-size: var(--size-label);
+  height: 30px;
+  padding: 0 12px;
+}
+.home-field {
+  align-items: center;
+  background: var(--color-raised);
+  border-radius: var(--radius-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  display: flex;
+  gap: 8px;
+  height: 58px;
+  padding: 0 8px 0 16px;
+}
+.home-field:focus-within {
+  box-shadow: inset 0 0 0 2px var(--color-ice);
+}
+.home-field .t {
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  flex: 1;
+  font-size: var(--size-body);
+  min-width: 0;
+  outline: 0;
+}
+.home-field .t::placeholder {
+  color: var(--color-text-3);
+}
+.home-field .chip {
+  background: var(--color-fill-hover);
+  border-radius: var(--radius-pill);
+  display: grid;
+  flex: none;
+  font-weight: 600;
+  height: 28px;
+  padding: 0 12px;
+  place-items: center;
+}
+.home-field kbd {
+  background: var(--color-fill);
+  border-radius: var(--radius-small);
+  color: var(--color-text-2);
+  font: 400 var(--size-caption) / 1.3 var(--ui);
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+.home-send {
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-light);
+  font-size: var(--size-label);
+  font-weight: 600;
+  height: 38px;
+  padding: 0 18px;
+}
+.home-send:disabled {
+  background: var(--color-fill);
+  color: var(--color-text-3);
+}
+.hwin .rnd {
+  height: 38px;
+  width: 38px;
+}
+.hwin .rnd.stop svg {
+  color: var(--color-on-light);
+  width: 22px;
+}
+#mic.on {
+  animation: pulse 1.6s var(--ease-out) infinite;
+}
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--color-glow);
+  }
+  to {
+    box-shadow: 0 0 0 11px transparent;
+  }
+}
+#said {
+  margin: 0 4px;
+}
+
+/* An employee, a repeating task and a project, in full. */
+.card {
+  background: var(--color-raised);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  padding: var(--space-4) var(--space-5);
+}
+.head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.head b {
+  flex: 1;
+  font-size: var(--size-body);
+  font-weight: 630;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.head time,
+.steps time {
+  color: var(--color-text-3);
+  flex: none;
+  font-size: var(--size-caption);
+  font-variant-numeric: tabular-nums;
+}
+.steps {
+  list-style: none;
+  margin-top: var(--space-2);
+  padding: 0;
+}
+.steps li {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  padding: 4px 0;
+}
+.steps .st {
+  height: 17px;
+  width: 17px;
+}
+.steps span:not(.st) {
+  flex: 1;
+  min-width: 0;
+}
+.team p {
+  color: var(--color-text-2);
+  font-size: var(--size-label);
+  margin-top: var(--space-1);
+  overflow-wrap: anywhere;
+}
+.team .when {
+  margin: 0 0 2px;
+}
+.team .when,
+.team .last,
+.quiet {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}
+.team .last.ok::before {
+  color: var(--color-ok);
+  content: "✓ ";
+}
+.team .last.bad::before,
+.team .missed {
+  color: var(--color-warn);
+}
+.team .last.bad::before {
+  content: "! ";
+}
+.report summary {
+  color: var(--color-text-2);
+  cursor: pointer;
+  font-size: var(--size-caption);
+  margin-top: var(--space-1);
+}
+.report .answer {
+  max-height: none;
+}
+.face {
+  align-items: center;
+  background: var(--color-accent);
+  border-radius: 50%;
+  display: flex;
+  flex: none;
+  font-weight: 630;
+  height: 30px;
+  justify-content: center;
+  width: 30px;
+}
+.tools,
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.small,
+.day {
+  background: var(--color-fill);
+  border-radius: var(--radius-pill);
+  font-size: var(--size-caption);
+  min-height: 28px;
+  padding: 4px 11px;
+}
+.card .small {
+  background: var(--color-fill);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.small:hover,
+.day:hover {
+  background: var(--color-fill-hover);
+}
+.day {
+  color: var(--color-text-3);
+}
+.day[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-light);
+}
+/* The team's forms open as a sheet in the middle of the window. */
+.team-dialog {
+  background: transparent;
+  border: 0;
+  inset: 0;
+  margin: auto;
+  position: fixed;
+  color: var(--color-text);
+  max-height: 86vh;
+  overflow: auto;
+  padding: 0;
+  width: min(460px, 92vw);
+}
+.team-dialog > form.card {
+  background: var(--color-surface-solid);
+  border-radius: var(--radius-sheet);
+  box-shadow: 0 20px 60px var(--color-shadow);
+  padding: 24px;
+}
+.team-dialog::backdrop {
+  backdrop-filter: blur(2px);
+  background: var(--color-shadow);
+}
+.ask-field {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+.ask-field span {
+  color: var(--color-text-2);
+  display: block;
+  font-size: var(--size-caption);
+  margin-bottom: 4px;
+}
+.ask-field input,
+.ask-field textarea,
+.ask-field select {
+  background: var(--color-well);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  color-scheme: inherit;
+  font: inherit;
+  padding: 8px 10px;
+  resize: vertical;
+  width: 100%;
+}
+.ask-field option {
+  background: var(--color-surface-solid);
+}
+/* How the last runs of a repeating task went, oldest first. */
+.team .runs {
+  display: flex;
+  gap: 4px;
+}
+.team .runs i {
+  background: var(--color-text-2);
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+}
+.team .runs .ok {
+  background: var(--color-ok);
+}
+.team .runs .bad {
+  background: var(--color-warn);
+}
+.team .tools option {
+  background: var(--color-surface-solid);
+}
+.team .tools select {
+  background: var(--color-well);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  color-scheme: inherit;
+  font: inherit;
+  font-size: var(--size-caption);
+  max-width: 170px;
+  padding: 4px 6px;
+}
+.team .badge {
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-light);
+  font-size: var(--size-caption);
+  padding: 0 var(--space-2);
+}
+.team .role {
+  color: var(--color-text-2);
+  font-size: var(--size-caption);
+}
+@media (prefers-reduced-motion: reduce) {
+  #mic.on {
+    animation: none;
+    outline: 2px solid var(--color-ice);
+    outline-offset: 2px;
+  }
+}
+
+/* The list beside the page: Ishara first, then the team. */
+.home-face.logo {
+  background: none;
+  object-fit: cover;
+}
+.home-person.self .who {
+  align-self: center;
+}
+.home-list header .hd2 {
+  font-size: var(--size-body);
+}
+
+/* The top line: who, how it is, and the AI. */
+.home-who {
+  align-items: center;
+  display: flex;
+  font-size: var(--size-body);
+  gap: 10px;
+}
+.home-who img {
+  height: 28px;
+  width: 28px;
+}
+.home-who b {
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+.home-top .home-state {
+  background: var(--color-fill);
+  border-radius: var(--radius-pill);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+}
+.home-top .home-state .st {
+  height: 14px;
+  width: 14px;
+}
+
+/* Three cards under the welcome. */
+.home-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.home-feature {
+  background: var(--color-primary);
+  border-radius: var(--radius-card);
+  color: var(--color-on-light);
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 150px;
+  padding: 16px;
+}
+.home-feature-top {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.home-feature-top img {
+  height: 22px;
+  width: 22px;
+}
+.home-feature-top b {
+  flex: 1;
+  font-weight: 640;
+}
+.home-badge {
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.home-feature p {
+  font-size: var(--size-label);
+  line-height: 1.5;
+}
+.home-tile {
+  background: var(--color-raised);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  overflow: hidden;
+  text-align: left;
+}
+.home-tile-body {
+  display: grid;
+  align-content: start;
+  flex: 1;
+  gap: 2px;
+  padding: 12px;
+}
+.home-tile-body p {
+  font-size: var(--size-label);
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 4px;
+}
+.home-tile-foot {
+  align-items: center;
+  background: var(--color-fill);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-2);
+  display: flex;
+  font-size: var(--size-caption);
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0 16px;
+}
+.home-suggest:hover,
+.home-pill:hover {
+  box-shadow: inset 0 0 0 1px var(--color-outline);
+}
+.home-task {
+  align-items: center;
+  border-radius: var(--radius-control);
+  display: grid;
+  font-size: var(--size-caption);
+  gap: 8px;
+  grid-template-columns: 16px minmax(0, 1fr);
+  min-height: 32px;
+  padding: 4px;
+  text-align: left;
+}
+.home-task:hover {
+  background: var(--color-fill);
+}
+.home-task span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-task svg,
+.home-pill svg {
+  fill: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 16px;
+}
+.home-task svg {
+  color: var(--color-text-3);
+}
+
+/* Quick ways in. */
+.home-pills {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.home-pill {
+  align-items: center;
+  background: var(--color-raised);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  display: flex;
+  font-size: var(--size-label);
+  font-weight: 600;
+  gap: 10px;
+  min-height: 46px;
+  line-height: 1.25;
+  min-width: 0;
+  padding: 6px 12px 6px 8px;
+  text-align: left;
+  transition: box-shadow var(--motion-quick) var(--ease-out);
+}
+.home-dot {
+  border-radius: 50%;
+  display: grid;
+  height: 30px;
+  place-items: center;
+  width: 30px;
+}
+.home-dot.ok {
+  background: color-mix(in srgb, var(--color-ok) 18%, transparent);
+  color: var(--color-ok);
+}
+.home-dot.sky {
+  background: color-mix(in srgb, var(--color-sky) 20%, transparent);
+  color: var(--color-ice);
+}
+.home-dot.warn {
+  background: color-mix(in srgb, var(--color-warn) 20%, transparent);
+  color: var(--color-warn);
+}
+.home-dot.stop {
+  background: color-mix(in srgb, var(--color-stop) 18%, transparent);
+  color: var(--color-stop);
+}
+.home-idea:focus-visible,
+.home-pill:focus-visible,
+.home-suggest:focus-visible,
+.home-task:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 2px;
+}
+
+/* The field sits in a tray with the ways Ishara can act. */
+.home-ask {
+  background: var(--color-well);
+  border-radius: var(--radius-sheet);
+  gap: 6px;
+  padding: 6px;
+}
+.home-ask .home-modes {
+  padding: 0 4px;
+}
+.home-ask #mode .seg {
+  background: none;
+}
+.home-field {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+  height: auto;
+  padding: 12px 10px 10px 16px;
+}
+.home-line {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-height: 30px;
+}
+.home-tools {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.home-tools .sp {
+  flex: 1;
+}
+.home-tools .home-brain {
+  margin-left: 0;
+}
+.home-tools .home-brain::after {
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  height: 5px;
+  margin: -3px 2px 0 4px;
+  transform: rotate(45deg);
+  width: 5px;
+}
+.home-tools .home-brain:hover {
+  background: var(--color-fill);
+}
+.home-foot {
+  color: var(--color-text-3);
+  font-size: var(--size-caption);
+  margin-top: -6px;
+  text-align: center;
+}
+
+/* Settings: a picture for each section, the page in one card. */
+.home-person.sec {
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+.home-icon {
+  background: var(--color-fill);
+  border-radius: var(--radius-control);
+  color: var(--color-text-2);
+  display: grid;
+  height: 32px;
+  place-items: center;
+  width: 32px;
+}
+.home-person[aria-selected="true"] .home-icon {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+.home-icon svg {
+  fill: none;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 18px;
+}
+.home-pane .home-set {
+  background: var(--color-raised);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  margin-top: 12px;
+  padding: 8px 20px 12px;
+}
+.how {
+  color: var(--color-text-2);
+  font-size: var(--size-label);
+  line-height: 1.5;
+  padding: 12px 0;
+}
+.how + .how {
+  border-top: 1px solid var(--color-line);
+}
+.how b {
+  color: var(--color-text);
+  font-weight: 630;
+}
+@media (max-width: 900px) {
+  .home-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The frame stays plain; the page and the field sit on one canvas. */
+.home-rail,
+.home-list,
+.home-main {
+  background: var(--color-surface-solid);
+}
+.home-main {
+  gap: 12px;
+  padding: 14px 14px 14px 20px;
+}
+.home-canvas {
+  background: var(--color-fill);
+  border-radius: var(--radius-sheet);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 28px 28px 14px;
+}
+.home-canvas > .home-pane {
+  margin-inline: auto;
+  max-width: 760px;
+  width: 100%;
+}
+.home-nav[aria-current="page"] {
+  background: var(--color-fill-hover);
+  box-shadow: none;
+}
+.home-person[aria-selected="true"] {
+  background: var(--color-fill);
+  box-shadow: none;
+}
+.home-person {
+  padding: 10px 8px;
+}
+.home-face {
+  background: color-mix(
+    in srgb,
+    var(--face, var(--color-ok)) 26%,
+    var(--color-surface-solid)
+  );
+  color: var(--color-text);
+  font-size: var(--size-label);
+  height: 34px;
+  width: 34px;
+}
+.home-person {
+  grid-template-columns: 34px 1fr auto;
+}
+.home-hire {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  height: 30px;
+  padding: 0 14px;
+}
+.home-hire:hover {
+  background: var(--color-fill);
+}
+
+/* Quick ways in: one line each, as wide as their words. */
+.home-pills {
+  display: flex;
+  flex-wrap: wrap;
+}
+.home-pill {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px 0 10px;
+  white-space: nowrap;
+}
+
+/* The field: the ways Ishara can act, then a card to write in. */
+.home-ask #mode .seg {
+  gap: 4px;
+  padding: 0;
+}
+.home-ask #mode .seg button {
+  align-items: center;
+  background: none;
+  color: var(--color-text-2);
+  display: flex;
+  font-weight: 500;
+  gap: 6px;
+}
+.home-ask #mode .seg button:hover {
+  color: var(--color-text);
+}
+.home-ask #mode .seg button[aria-checked="true"] {
+  color: var(--color-text);
+  font-weight: 640;
+}
+.home-ask #mode .seg button[aria-checked="true"] svg {
+  color: var(--color-ice);
+}
+.home-ask #mode svg,
+.home-voice svg,
+.home-send svg {
+  fill: none;
+  flex: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 16px;
+}
+.home-ask .home-modes {
+  padding: 4px 6px 2px;
+}
+.home-field {
+  border-radius: var(--radius-card);
+  padding: 14px 10px 10px 18px;
+}
+.home-voice {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text-2);
+  display: flex;
+  font-size: var(--size-label);
+  font-weight: 600;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  transition:
+    background var(--motion-quick) var(--ease-out),
+    color var(--motion-quick) var(--ease-out);
+}
+.home-voice:hover {
+  background: var(--color-fill);
+  color: var(--color-text);
+}
+.home-voice.on {
+  box-shadow: inset 0 0 0 2px var(--color-ice);
+  color: var(--color-text);
+}
+.home-voice[hidden] {
+  display: none;
+}
+.home-send {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  padding: 0 18px 0 14px;
+}
+.home-voice:focus-visible,
+.home-send:focus-visible,
+.home-hire:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 2px;
+}
+.hwin {
+  grid-template-columns: 64px minmax(220px, 264px) minmax(0, 1fr);
+}
+.home-person time {
+  font-size: var(--size-caption);
+  white-space: nowrap;
+}
+/* A short window still shows the welcome, the cards and the ways in. */
+@media (max-height: 780px) {
+  .home-canvas {
+    padding-top: 16px;
+  }
+  .home-start {
+    gap: 20px;
+  }
+  .home-hello {
+    padding: 8px 0 0;
+  }
+  .home-hello img {
+    height: 40px;
+    margin-bottom: 4px;
+    width: 40px;
+  }
+  .home-feature,
+  .home-tile {
+    min-height: 136px;
+  }
+}
+
+/* An employee's card: the same quiet buttons as the rest of the window. */
+.card .small,
+.team .tools select {
+  background: var(--color-raised);
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-text);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  min-height: 32px;
+  padding: 0 14px;
+  transition: background var(--motion-quick) var(--ease-out);
+}
+.card .small:hover,
+.team .tools select:hover {
+  background: var(--color-fill);
+}
+.card .small:focus-visible,
+.team .tools select:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 2px;
+}
+.team .tools select {
+  max-width: 200px;
+  padding: 0 10px;
+}
+.card.team .face {
+  background: color-mix(
+    in srgb,
+    var(--color-accent) 30%,
+    var(--color-surface-solid)
+  );
+  height: 34px;
+  width: 34px;
+}
+.team .badge {
+  color: var(--color-text);
+  font-weight: 600;
+  padding: 2px 10px;
+}

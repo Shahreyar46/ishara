@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Ishara</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <div class="hwin" id="win" role="application" aria-label="Ishara home">
+      <nav class="home-rail" id="rail" aria-label="Sections">
+        <img class="home-logo" src="../assets/icon.svg" alt="" />
+        <button class="home-nav" id="nav-home" aria-current="page"></button>
+        <button class="home-nav" id="nav-team"></button>
+        <button class="home-nav" id="nav-history"></button>
+        <span class="sp"></span>
+        <button class="home-nav" id="nav-help"></button>
+        <button class="home-nav" id="nav-settings"></button>
+      </nav>
+      <section class="home-list" id="team" aria-labelledby="team-title">
+        <header>
+          <span class="hd2" id="team-title">Team</span>
+          <button class="home-hire" id="hire">Hire</button>
+        </header>
+        <div id="team-list" role="listbox"></div>
+        <dialog id="team-form" class="team-dialog"></dialog>
+      </section>
+      <section
+        class="home-list"
+        id="sections"
+        aria-labelledby="sections-title"
+        hidden
+      >
+        <header><span class="hd2" id="sections-title">Settings</span></header>
+        <div id="sections-list" role="listbox" aria-label="Sections"></div>
+      </section>
+      <main class="home-main">
+        <div class="home-top" id="top">
+          <span class="home-who">
+            <img src="../assets/icon.svg" alt="" />
+            <b>Ishara</b>
+          </span>
+          <span class="home-state" id="state" role="status">
+            <span class="st" id="state-mark" aria-hidden="true"></span>
+            <span id="state-text"></span>
+          </span>
+        </div>
+        <div class="home-canvas">
+          <div id="page"></div>
+          <div id="settings" class="home-pane" hidden></div>
+          <div class="home-ask" id="ask-box">
+            <div class="home-modes">
+              <div id="mode"></div>
+              <span class="cap esc" id="esc"></span>
+            </div>
+            <form id="ask" class="home-field">
+              <div class="home-line">
+                <span class="chip" id="chip" hidden></span>
+                <input
+                  id="text"
+                  class="t"
+                  dir="auto"
+                  placeholder="Ask Ishara to do something"
+                  aria-label="Your request"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="home-tools">
+                <button type="button" class="home-brain" id="brain"></button>
+                <span class="sp"></span>
+                <kbd id="keys" hidden></kbd>
+                <button id="mic" type="button" class="home-voice"></button>
+                <button
+                  id="stop"
+                  type="button"
+                  class="rnd stop"
+                  hidden
+                ></button>
+                <button id="send" type="submit" class="home-send">Send</button>
+              </div>
+            </form>
+            <p id="said" class="cap" role="status" hidden></p>
+            <p class="home-foot" id="foot"></p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="i18n.js"></script>
+    <script src="ai.js"></script>
+    <script src="ui.js"></script>
+    <script src="personal.js"></script>
+    <script src="settings-pages.js"></script>
+    <script src="home-settings.js"></script>
+    <script src="home-team.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>

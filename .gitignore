@@ -1,0 +1,26 @@
+node_modules/
+dist/
+vendor/
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.p12
+*.pfx
+*.p8
+*.cer
+*.provisionprofile
+*.key
+coverage/
+preferences.json
+
+# Private notes and local tool data
+_session-state.md
+.claude/
+.superpowers/
+.playwright-mcp/
+ROADMAP.md
+docs/superpowers/
+docs/features.md
+docs/release.md

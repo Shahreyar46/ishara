@@ -1,0 +1,290 @@
+/* Ishara on the desktop: the app mark, small, at the right edge. It shows
+   what Ishara is doing and opens the bar. See `desktop-mark` in the
+   prototype. Colors come from the theme, so the mark follows it. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+.dmark {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  display: grid;
+  place-items: center;
+  --ring: transparent;
+}
+.dmark-float {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: dmark-bob 2350ms var(--ease-out) infinite alternate;
+}
+.dmark-coin {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+.dmark-shadow {
+  display: grid;
+  filter: drop-shadow(0 4px 8px var(--color-shadow));
+}
+.dmark-coin:focus {
+  outline: none;
+}
+.dmark-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.dmark-face + .dmark-face {
+  transform: rotateY(180deg);
+}
+.dmark-a {
+  stop-color: color-mix(in srgb, var(--color-sky) 45%, var(--color-text));
+}
+.dmark-b {
+  stop-color: var(--color-sky);
+}
+.dmark-c {
+  stop-color: var(--color-indigo);
+}
+.dmark-w {
+  stop-color: var(--color-text);
+}
+.dmark-body {
+  fill: url(#dmark-body);
+}
+.dmark-gloss {
+  fill: url(#dmark-gloss);
+}
+.dmark-rim {
+  fill: none;
+  stroke: url(#dmark-rim);
+  stroke-width: 2;
+}
+.dmark-bars rect {
+  fill: var(--color-text);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dmark-arrow {
+  fill: var(--color-text);
+  stroke: var(--color-accent);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+/* A real click: the arrow presses once. */
+.dmark-arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dmark.is-tap .dmark-arrow {
+  animation: dmark-tap var(--motion-quick) var(--ease-out);
+}
+/* The × that hides the mark, only while the pointer is over it. */
+.dmark-x {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface-solid);
+  color: var(--color-text);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 2px 6px var(--color-shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-quick) var(--ease-out);
+}
+.dmark-x svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dmark-x:focus {
+  outline: none;
+}
+.dmark.is-over:not([data-mood="working"]) .dmark-x {
+  opacity: 1;
+  pointer-events: auto;
+}
+.dmark.is-dragging .dmark-x {
+  opacity: 0;
+}
+.dmark-check {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.dmark-bars,
+.dmark-arrow {
+  transition: opacity var(--motion-quick) var(--ease-out);
+}
+.dmark-check {
+  transition: opacity var(--motion-quick) var(--ease-out);
+}
+.dmark-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 124px;
+  height: 124px;
+  margin: -62px 0 0 -62px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--ring);
+  pointer-events: none;
+  transition: border-color var(--motion-quick) var(--ease-out);
+}
+
+/* Ready: a soft glow that breathes. */
+.dmark[data-mood="idle"] .dmark-shadow {
+  animation: dmark-breathe 2350ms var(--ease-out) infinite alternate;
+}
+/* Ready: the bars breathe slowly, a sign it is ready to listen. */
+.dmark[data-mood="idle"] .dmark-bars rect {
+  animation: dmark-rest 2350ms var(--ease-out) infinite alternate;
+}
+.dmark[data-mood="idle"] .dmark-bars rect:nth-child(2) {
+  animation-delay: -780ms;
+}
+.dmark[data-mood="idle"] .dmark-bars rect:nth-child(3) {
+  animation-delay: -1560ms;
+}
+/* Listening: the bars move and a sky ring pulses outward. */
+.dmark[data-mood="listening"] {
+  --ring: var(--color-sky);
+}
+.dmark[data-mood="listening"] .dmark-ring {
+  animation: dmark-pulse var(--motion-climb) var(--ease-out) infinite;
+}
+.dmark[data-mood="listening"] .dmark-bars rect {
+  animation: dmark-voice var(--motion-move) var(--ease-out) infinite alternate;
+}
+.dmark[data-mood="listening"] .dmark-bars rect:nth-child(2) {
+  animation-delay: calc(var(--motion-quick) * -1);
+}
+.dmark[data-mood="listening"] .dmark-bars rect:nth-child(3) {
+  animation-delay: calc(var(--motion-move) * -0.75);
+}
+/* Working: the coin turns (from mark.js) and a ring goes round. */
+.dmark[data-mood="working"] {
+  --ring: color-mix(in srgb, var(--color-sky) 35%, transparent);
+}
+.dmark[data-mood="working"] .dmark-ring {
+  border-top-color: var(--color-text);
+  animation: dmark-round var(--motion-climb) linear infinite;
+}
+/* Waiting for you: still, in an amber ring. */
+.dmark[data-mood="asking"] {
+  --ring: var(--color-warn);
+}
+.dmark[data-mood="asking"] .dmark-ring {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-warn) 50%, transparent);
+}
+/* Done: a tick in place of the bars and pointer. */
+.dmark[data-mood="done"] {
+  --ring: var(--color-ok);
+}
+.dmark[data-mood="done"] .dmark-check {
+  opacity: 1;
+}
+.dmark[data-mood="done"] .dmark-bars,
+.dmark[data-mood="done"] .dmark-arrow {
+  opacity: 0;
+}
+/* Stopped or paused: a red ring for a moment. */
+.dmark[data-mood="stopped"] {
+  --ring: var(--color-stop);
+}
+.dmark[data-mood="stopped"] .dmark-float {
+  animation: none;
+}
+
+@keyframes dmark-bob {
+  from {
+    transform: translateY(3px);
+  }
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes dmark-breathe {
+  from {
+    filter: drop-shadow(0 4px 8px var(--color-shadow));
+  }
+  to {
+    filter: drop-shadow(0 4px 8px var(--color-shadow))
+      drop-shadow(
+        0 0 10px color-mix(in srgb, var(--color-sky) 70%, transparent)
+      );
+  }
+}
+@keyframes dmark-rest {
+  from {
+    transform: scaleY(0.7);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes dmark-pulse {
+  from {
+    transform: scale(0.86);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes dmark-voice {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+@keyframes dmark-tap {
+  50% {
+    transform: scale(0.92);
+  }
+}
+@keyframes dmark-round {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduce Motion: no float, turn or pulse. The colors still say the state. */
+@media (prefers-reduced-motion: reduce) {
+  .dmark *,
+  .dmark-float {
+    animation: none !important;
+  }
+}

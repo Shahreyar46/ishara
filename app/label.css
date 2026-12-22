@@ -1,0 +1,196 @@
+/* Marks drawn over other apps. The white edge keeps them clear on any page. */
+.mark {
+  animation: arrive 500ms var(--ease-out);
+  box-sizing: border-box;
+  position: absolute;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+  }
+}
+.number,
+.mark span {
+  background: var(--color-accent);
+  box-shadow:
+    0 0 0 2px var(--color-primary),
+    0 5px 14px -3px var(--color-shadow);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  font-size: var(--size-label);
+}
+.mark span {
+  border-radius: var(--radius-tile);
+  box-sizing: border-box;
+  font-weight: 600;
+  left: 0;
+  line-height: 1.35;
+  max-height: calc(100vh - 16px);
+  max-width: 280px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 7px 13px;
+  position: absolute;
+  top: 0;
+  width: max-content;
+}
+/* A pointer has no size of its own. Its tip ends at the exact coordinate. */
+.label {
+  height: 0;
+  transform-origin: 0 0;
+  width: 0;
+}
+.label svg {
+  bottom: 0;
+  filter: drop-shadow(0 2px 3px var(--color-shadow));
+  height: 31px;
+  left: -20px;
+  overflow: visible;
+  position: absolute;
+  transform: rotate(180deg);
+  width: 40px;
+}
+.label.below svg {
+  bottom: auto;
+  top: 0;
+  transform: none;
+}
+.label path {
+  fill: var(--color-accent);
+  stroke: var(--color-primary);
+  stroke-linejoin: round;
+  stroke-width: 8;
+}
+.box,
+.circle {
+  border: 3px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  box-shadow:
+    0 0 0 2px var(--color-primary),
+    0 0 24px var(--color-glow);
+}
+/* A level line is thinner than its stroke. */
+.line svg {
+  display: block;
+  filter: drop-shadow(0 0 1px var(--color-primary))
+    drop-shadow(0 0 1px var(--color-primary));
+  overflow: visible;
+}
+.line line {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+.number {
+  border-radius: var(--radius-control);
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  height: 27px;
+  min-width: 27px;
+  place-items: center;
+  /* Centered with margins, so arriving can still scale it. */
+  margin: -13.5px 0 0 -13.5px;
+}
+.circle {
+  border-radius: 50%;
+}
+.arrow svg {
+  display: block;
+  filter: drop-shadow(0 0 1px var(--color-primary))
+    drop-shadow(0 0 1px var(--color-primary));
+  overflow: visible;
+}
+.arrow polyline {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+/* A color changes only the mark. Words keep enough contrast on each. */
+.c-green {
+  --color-accent: var(--color-mark-green);
+}
+.c-red {
+  --color-accent: var(--color-mark-red);
+}
+.c-blue {
+  --color-accent: var(--color-mark-blue);
+}
+.c-yellow {
+  --color-accent: var(--color-mark-yellow);
+}
+.c-white {
+  --color-accent: var(--color-primary);
+}
+.c-yellow span,
+.c-white span {
+  color: var(--color-on-light);
+}
+.s-small span {
+  font-size: var(--size-system);
+}
+.s-big span {
+  font-size: var(--size-title);
+  max-width: 560px;
+}
+.mark .close {
+  background: var(--color-surface-solid);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-text);
+  cursor: pointer;
+  font:
+    700 13px/1 system-ui,
+    sans-serif;
+  height: 22px;
+  opacity: 0.75;
+  padding: 0;
+  position: absolute;
+  width: 22px;
+  z-index: 1;
+}
+.mark .close::before {
+  content: "×";
+}
+.mark .close:hover {
+  opacity: 1;
+}
+.mark.checklist span {
+  background: var(--color-surface-solid);
+  max-width: 360px;
+  padding: 12px 18px;
+}
+.checklist .item {
+  padding: 3px 0 3px 26px;
+  position: relative;
+}
+.checklist .item::before {
+  border: 2px solid var(--color-text-3);
+  border-radius: 50%;
+  box-sizing: border-box;
+  content: "";
+  height: 15px;
+  left: 0;
+  position: absolute;
+  top: 6px;
+  width: 15px;
+}
+.checklist .done {
+  color: var(--color-text-2);
+}
+.checklist .done::before {
+  border: 0;
+  color: var(--color-ok);
+  content: "✓";
+  font-weight: 800;
+  height: auto;
+  top: 3px;
+}
