@@ -1,0 +1,53 @@
+name: Publish 0.9.0
+# Once, at the maintainer's request: publishes the files of release run
+# 51033311802 without its macOS 15 trial, for which GitHub had no computer.
+on:
+  push:
+    branches: ["publish/0.9.0"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    name: Publish the tried files
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: "51033311802"
+      TAG: v0.9.0
+    steps:
+      - name: Only files built from the tag, that passed on the other five computers
+        run: |
+          test "$(gh api "repos/$GH_REPO/actions/runs/$RUN" --jq .head_sha)" = "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)"
+          passed=$(gh api --paginate "repos/$GH_REPO/actions/runs/$RUN/jobs?filter=all&per_page=100" --jq '.jobs[] | select(.conclusion == "success") | .name' | sort -u)
+          echo "$passed"
+          for os in windows-2022 windows-latest macos-26 ubuntu-22.04 ubuntu-latest; do
+            grep -Fx "Use it · $os" <<< "$passed"
+          done
+      - name: Publish
+        run: |
+          mkdir out && cd out
+          for os in windows-latest macos-26 ubuntu-22.04; do gh run download "$RUN" -n "ishara-$os" -D .; done
+          version="${TAG#v}"
+          for f in win-x64-Setup.exe mac-arm64.zip mac-arm64.dmg linux-x64.AppImage; do
+            test -f "Ishara-$version-$f"
+          done
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+          {
+            echo "Public beta. Install or update with one command: see the [README](https://github.com/$GH_REPO#install)."
+            echo
+            echo "Mac support is experimental: installing, opening and quick commands were tried on macOS 26, clicking and typing were not."
+            echo
+            echo "These files are not signed yet, so Windows and macOS may warn about them. Compare a file with \`SHA256SUMS\` to be sure it is the one built here."
+          } > ../notes.md
+          gh release create "$TAG" ./* --draft --verify-tag --title "Ishara $version" --notes-file ../notes.md --generate-notes
+          gh release edit "$TAG" --draft=false --latest
+          echo "::notice title=Published::Ishara $version"
+  try:
+    name: Try it
+    needs: publish
+    uses: ./.github/workflows/try-install.yml
