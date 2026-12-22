@@ -40,13 +40,17 @@ jobs:
           npm_config_cache: ${{ runner.temp }}/npm-audit
           npm_config_maxsockets: ${{ runner.os == 'Windows' && '1' || '15' }}
         run: npm run audit:deps
-      - run: npm run check
+      - name: Check formatting and run the tests
+        shell: bash
+        run: npm run check 2>&1 | tee "$RUNNER_TEMP/step.log"
       - name: Exercise Electron on a virtual X11 desktop
         if: runner.os == 'Linux'
-        run: xvfb-run -a npm run smoke
+        shell: bash
+        run: xvfb-run -a npm run smoke 2>&1 | tee "$RUNNER_TEMP/step.log"
       - name: Exercise Electron on the native desktop
         if: runner.os != 'Linux'
-        run: npm run smoke
+        shell: bash
+        run: npm run smoke 2>&1 | tee "$RUNNER_TEMP/step.log"
       - name: Find and hide a real window
         if: runner.os != 'Linux'
         run: node scripts/check-privacy.js
@@ -69,3 +73,7 @@ jobs:
           esac
           npm run test:whisper -- "${folder[0]}"
           npm run test:llama -- "$(dirname "${folder[0]}")/llama"
+      - name: Show why it failed on the summary page
+        if: failure()
+        shell: bash
+        run: node scripts/ci-failure.js "$RUNNER_TEMP/step.log"
