@@ -1,0 +1,44 @@
+name: Mac
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    env:
+      RUNNER_IMAGE: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - run: npm run servers
+      - name: Build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npx electron-builder --mac --arm64 --config.mac.identity=- --publish never > build.log 2>&1 || { tail -40 build.log; echo "::error title=Build::$(tail -8 build.log | tr '\n' ' ')"; exit 1; }
+      - name: Install and use it
+        run: |
+          ditto -xk dist/*-mac-arm64.zip /Applications
+          codesign --verify --deep --strict /Applications/Ishara.app 2> sign.log || { echo "::error title=Signature::$(tr '\n' ' ' < sign.log)"; exit 1; }
+          echo "::notice title=Signature::valid"
+          node scripts/try-installed.js /Applications/Ishara.app/Contents/MacOS/Ishara
+      - name: Open it the way a person does
+        run: |
+          open /Applications/Ishara.app
+          sleep 15
+          pgrep -x Ishara || { echo "::error::Ishara did not stay open."; exit 1; }
+          echo "::notice title=Opens::stays open on ${{ matrix.os }}"
