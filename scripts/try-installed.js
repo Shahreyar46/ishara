@@ -119,6 +119,17 @@ const clipboard = () =>
     ["-NoProfile", "-Command", "Get-Clipboard -Raw"],
     { encoding: "utf8" },
   );
+// Presses real keys, like a person: the shortcut, or a request and Enter.
+const keys = (work) =>
+  execFileSync("powershell.exe", [
+    "-NoProfile",
+    "-Command",
+    `Add-Type -AssemblyName System.Windows.Forms
+Add-Type -Name Keys -Namespace Try -MemberDefinition '[DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);'
+function Key($code, $up) { [Try.Keys]::keybd_event($code, 0, $up, [UIntPtr]::Zero) }
+${work}`,
+  ]);
+const shortcut = "Key 17 0; Key 32 0; Start-Sleep -m 60; Key 32 2; Key 17 2";
 
 async function main() {
   // Setup was finished without choosing an AI. It saves how often Ishara asks,
@@ -146,8 +157,9 @@ async function main() {
   try {
     const bar = await connect("bar");
     await until("the bar to be ready", () => bar('typeof mode === "string"'));
-    const ask = async (text) => {
-      await bar(`sky.send("command", ${JSON.stringify(text)})`);
+    const ask = async (text, send) => {
+      if (send) await send(text);
+      else await bar(`sky.send("command", ${JSON.stringify(text)})`);
       await wait(700);
       await until(
         "an answer to “" + text + "”",
@@ -177,7 +189,12 @@ async function main() {
       await until("the AI choice", () =>
         setup('typeof step === "string" && step === "ai"'),
       );
-      await setup('sky.send("setup:close")').catch(() => {});
+      // The window may be gone before it can answer.
+      setup('sky.send("close")').catch(() => {});
+      await until(
+        "setup to close",
+        async () => !(await pages()).some((p) => p.url.endsWith("/setup.html")),
+      );
     });
     await step("An AI can be connected", async () => {
       await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -192,8 +209,18 @@ async function main() {
     // macOS lets nobody but its owner allow typing, so this can't run there.
     if (!handsOff && win)
       await step("An AI sees the screen, and Ishara types for it", async () => {
-        await wait(2500);
-        const said = await ask("write the words in the empty note please");
+        await wait(1000);
+        // Ishara goes back to the window in which the shortcut was pressed.
+        const said = await ask(
+          "write the words in the empty note please",
+          async (text) => {
+            keys(shortcut);
+            await until("the bar to open", () => bar("document.hasFocus()"));
+            keys(
+              `[System.Windows.Forms.SendKeys]::SendWait('${text}'); Start-Sleep -m 300; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')`,
+            );
+          },
+        );
         const about = JSON.stringify({ said, ...seen }).slice(0, 700);
         assert.ok(seen.pictures > 0, "The AI got no picture. " + about);
         assert.ok(clipboard().includes(words), "Nothing was typed. " + about);
