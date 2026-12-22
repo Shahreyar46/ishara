@@ -121,10 +121,11 @@ const clipboard = () =>
   );
 
 async function main() {
-  // Setup was finished without choosing an AI.
+  // Setup was finished without choosing an AI. It saves how often Ishara asks,
+  // and a new person starts with questions only about steps that matter.
   fs.writeFileSync(
     path.join(folder, "preferences.json"),
-    JSON.stringify({ onboarded: true, voice: false }),
+    JSON.stringify({ onboarded: true, reviewMode: "matters", voice: false }),
   );
   const app = spawn(
     program,
