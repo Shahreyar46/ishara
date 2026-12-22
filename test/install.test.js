@@ -43,7 +43,10 @@ test("installers, release build and guides use the same file names", () => {
 });
 
 // Stand-ins for the network and for starting programs. Nothing is installed.
-function windows(t, { sum = good, tag = "/tag/v9.8.7", code = 0 } = {}) {
+function windows(
+  t,
+  { sum = good, tag = "/tag/v9.8.7", code = 0, open = false } = {},
+) {
   const dir = folder(t);
   const script = path.join(dir, "try.ps1");
   fs.writeFileSync(
@@ -56,8 +59,9 @@ function Invoke-WebRequest([string]$Uri, $Method, $OutFile, [switch]$UseBasicPar
   [IO.File]::WriteAllText($OutFile, $text)
 }
 function Get-ItemProperty { [pscustomobject]@{ Installed = 1 } }
+function Get-Process { ${open ? "[pscustomobject]@{ Name = 'Ishara' }" : ""} }
 function Start-Process($FilePath, $ArgumentList, [switch]$PassThru) {
-  Write-Host "RUN $(Split-Path -Leaf $FilePath)"
+  Write-Host "RUN $(Split-Path -Leaf $FilePath) $ArgumentList"
   $p = [pscustomobject]@{ ExitCode = ${code} }
   $p | Add-Member ScriptMethod WaitForExit {} -PassThru
 }
@@ -81,6 +85,18 @@ test("Windows: a matching download is run", onWindows, (t) => {
   assert.match(out, /RUN Ishara-9\.8\.7-win-x64-Setup\.exe/);
   assert.match(out, /Ishara 9\.8\.7 is installed/);
 });
+// Without --updated the installer asks to close Ishara and waits for a click.
+test(
+  "Windows: an open Ishara is updated without a question",
+  onWindows,
+  (t) => {
+    const { out, status } = windows(t, { open: true });
+    assert.equal(status, 0, out);
+    assert.match(out, /Ishara is open\. It closes and opens again/);
+    assert.match(out, /RUN Ishara-9\.8\.7-win-x64-Setup\.exe --updated/);
+    assert.doesNotMatch(windows(t).out, /--updated/);
+  },
+);
 test("Windows: a wrong checksum or no release runs nothing", onWindows, (t) => {
   for (const [options, said] of [
     [{ sum: "0".repeat(64) }, /does not match its checksum/],

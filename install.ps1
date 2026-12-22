@@ -53,7 +53,13 @@ function Install-Ishara {
     }
 
     Write-Host 'Installing...'
-    $run = Start-Process $setup -PassThru
+    $how = @{}
+    if (Get-Process Ishara -ErrorAction SilentlyContinue) {
+      Write-Host 'Ishara is open. It closes and opens again when the update is done.'
+      # Otherwise the installer asks whether to close it, and waits for a click.
+      $how.ArgumentList = '--updated'
+    }
+    $run = Start-Process $setup @how -PassThru
     # Not -Wait: that would also wait for Ishara itself, which opens at the end.
     $run.WaitForExit()
     if ($run.ExitCode -ne 0) { throw "The installer ended with code $($run.ExitCode)." }
