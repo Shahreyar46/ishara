@@ -1,0 +1,57 @@
+name: Windows update
+on:
+  push:
+    branches: [probe/win-update]
+permissions:
+  contents: read
+jobs:
+  try:
+    name: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install with the public command
+        shell: powershell
+        run: |
+          irm https://raw.githubusercontent.com/${{ github.repository }}/main/install.ps1 | iex
+          Start-Sleep 20
+          if (-not (Get-Process Ishara -ErrorAction SilentlyContinue)) { throw 'Not open.' }
+      - name: What the installer shows without the fix
+        shell: powershell
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $f = "$env:RUNNER_TEMP\Setup.exe"
+          Invoke-WebRequest https://github.com/${{ github.repository }}/releases/download/v0.9.0/Ishara-0.9.0-win-x64-Setup.exe -OutFile $f -UseBasicParsing
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $p = Start-Process $f -PassThru
+          $ended = $p.WaitForExit(60000)
+          $said = @()
+          if (-not $ended) {
+            $c = New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ProcessIdProperty, $p.Id)
+            $said = [Windows.Automation.AutomationElement]::RootElement.FindAll('Descendants', $c) | ForEach-Object { $_.Current.Name } | Where-Object { $_ }
+            Stop-Process -Id $p.Id -Force
+          }
+          Write-Host "::notice title=Before the fix::ended by itself: $ended; shows: $(($said -join ' | ') -replace '\s+', ' ')"
+      - name: Update with the fixed script while Ishara is open
+        shell: powershell
+        run: |
+          $old = @(Get-Process Ishara -ErrorAction SilentlyContinue).Id
+          if (-not $old) { throw 'Ishara should be open here.' }
+          $t = Get-Date
+          Get-Content -Raw install.ps1 | iex
+          $took = [int]((Get-Date) - $t).TotalSeconds
+          Start-Sleep 15
+          $new = @(Get-Process Ishara -ErrorAction SilentlyContinue).Id
+          if (-not $new) { throw 'Ishara did not open after the update.' }
+          $kept = @($new | Where-Object { $old -contains $_ })
+          if ($kept) { throw "The old copy is still running: $kept" }
+          $app = Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Ishara*'
+          if (-not $app) { throw 'Ishara is not in the list of installed apps.' }
+          Write-Host "::notice title=After the fix::updated in $took s, version $($app.DisplayVersion), a new copy is open"
