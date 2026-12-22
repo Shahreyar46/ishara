@@ -146,19 +146,19 @@ npm run dist:win   # the Setup.exe lands in dist/
 
 ## 8. Release a version
 
-1. Raise `version` in `package.json` and `package-lock.json`: `npm version 0.2.6 --no-git-tag-version`. Commit and push it.
+1. Raise `version` in `package.json` and `package-lock.json`: `npm version 0.9.1 --no-git-tag-version`. Commit and push it.
 2. Tag that commit and push the tag:
 
    ```sh
-   git tag v0.2.6
-   git push origin v0.2.6
+   git tag v0.9.1
+   git push origin v0.9.1
    ```
 
-GitHub then runs the tests, builds the Windows, Mac and Linux files and publishes them with `SHA256SUMS` ([downloads.yml](../.github/workflows/downloads.yml)). It stops if a test fails or the tag differs from the version. From then on the install commands give people this version, and installed copies tell people about it within a day.
+GitHub then runs the tests, builds the Windows, Mac and Linux files, installs them on fresh computers, gives Ishara commands there ([try-installed.js](../scripts/try-installed.js)) and publishes them with `SHA256SUMS` ([downloads.yml](../.github/workflows/downloads.yml)). It stops if a test fails or the tag differs from the version. From then on the install commands give people this version, and installed copies tell people about it within a day.
 
 After publishing, fresh Windows, Mac and Linux computers at GitHub install the release with the commands from the README, open it, update it and check that an older copy is told about it ([try-install.yml](../.github/workflows/try-install.yml)). Look there for a red cross before you tell people about a version.
 
-To build without publishing, run the **Release** workflow by hand under **Actions**.
+To build without publishing, run the **Release** workflow by hand under **Actions**, or push a branch named `try/...`.
 
 **In a fork,** put your own `owner/name` in `releases` in `app/updates.js` and in `install.ps1` and `install.sh`. Otherwise your copies look for updates here.
 

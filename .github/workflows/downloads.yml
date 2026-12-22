@@ -1,10 +1,12 @@
 name: Release
-# A version tag such as v0.2.5 tests the code, builds the installers and
-# publishes them. Installed copies and the install commands look only at the
-# newest published release. Run it by hand to build without publishing.
+# A version tag such as v0.9.0 tests the code, builds the installers, uses them
+# on fresh computers and only then publishes them. Installed copies and the
+# install commands look only at the newest published release. Run it by hand, or
+# push a branch named try/..., to do everything except publishing.
 on:
   push:
     tags: ["v*"]
+    branches: ["try/**"]
   workflow_dispatch:
 
 permissions:
@@ -73,10 +75,60 @@ jobs:
           name: ishara-${{ matrix.os }}
           path: out/
           if-no-files-found: error
+  trial:
+    name: Use it · ${{ matrix.os }}
+    needs: build
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-2022, files: windows-latest }
+          - { os: windows-latest, files: windows-latest }
+          - { os: macos-latest, files: macos-latest }
+          - { os: ubuntu-22.04, files: ubuntu-22.04 }
+          - { os: ubuntu-latest, files: ubuntu-22.04 }
+    runs-on: ${{ matrix.os }}
+    env:
+      RUNNER_IMAGE: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ishara-${{ matrix.files }}
+          path: files
+      - name: Install and use it on Windows
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $setup = Start-Process (Get-Item files\*-Setup.exe).FullName -PassThru
+          $setup.WaitForExit()
+          Start-Sleep 5
+          Stop-Process -Name Ishara -Force -ErrorAction SilentlyContinue
+          node scripts/try-installed.js "$env:LOCALAPPDATA\Programs\ishara\Ishara.exe"
+          exit $LASTEXITCODE
+      - name: Install and use it on macOS
+        if: runner.os == 'macOS'
+        run: |
+          ditto -xk files/*-mac-arm64.zip /Applications
+          codesign --verify --deep /Applications/Ishara.app
+          node scripts/try-installed.js /Applications/Ishara.app/Contents/MacOS/Ishara
+      - name: Install and use it on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy xvfb xdotool libfuse2 || sudo apt-get install -qy xvfb xdotool libfuse2t64
+          chmod +x files/*.AppImage
+          xvfb-run -a node scripts/try-installed.js "$(echo "$PWD"/files/*.AppImage)"
   publish:
     name: Publish
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: trial
     runs-on: ubuntu-latest
     permissions:
       contents: write

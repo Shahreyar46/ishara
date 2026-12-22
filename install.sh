@@ -65,6 +65,9 @@ main() {
     printf '[Desktop Entry]\nType=Application\nName=Ishara\nExec="%s"\nCategories=Utility;\n' \
       "$HOME/.local/bin/ishara" >"$HOME/.local/share/applications/ishara.desktop"
     echo "Ishara $version is installed. Open it from your apps, or run ~/.local/bin/ishara"
+    if [ "${XDG_SESSION_TYPE:-x11}" = x11 ] && ! command -v xdotool >/dev/null 2>&1; then
+      echo "It needs xdotool to click and type. Add it with your package manager, such as: sudo apt install xdotool"
+    fi
   fi
 }
 
