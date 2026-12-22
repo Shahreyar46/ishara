@@ -57,9 +57,9 @@ Start with `base` for faster transcription, especially on a CPU. If Whisper ofte
 
 To switch, stop the server, run `sh ./models/download-ggml-model.sh small`, then start it again with `--model models/ggml-small.bin`.
 
-Leave the server running. In Ishara, choose **Settings → Connection** and select Ollama, Studio, Vercel AI Gateway, DeepSeek API, TrustedRouter API or OpenAI-compatible API. For ChatGPT, turn on **Use local Whisper for voice** in [Ishara 0.7.0 or later](../README.md#download). Click **Refresh** and look for **Whisper ready**. Set **Language** for short requests, or use **Automatic** for language detection. If Whisper has no language code for your choice, use text or a voice provider that understands it.
+Leave the server running. In Ishara, choose **Settings → Connection** and select Ollama, Studio, Vercel AI Gateway, DeepSeek API, TrustedRouter API or OpenAI-compatible API. For ChatGPT, turn on **Use local Whisper for voice** in [Ishara 0.7.0 or later](../README.md#install). Click **Refresh** and look for **Whisper ready**. Set **Language** for short requests, or use **Automatic** for language detection. If Whisper has no language code for your choice, use text or a voice provider that understands it.
 
-Allow microphone access and try “scroll down” in a test window. With Ollama and Studio, requests that need vision go to the local model. With Vercel AI Gateway, the transcript and screenshot go to Vercel and the selected provider. With DeepSeek, they go to DeepSeek. With TrustedRouter, they go to TrustedRouter and the model provider. With an [OpenAI-compatible API](../SECURITY.md#custom-gateways), they go to your configured URL.
+Allow microphone access and try “scroll down” in a test window. With Ollama and Studio, requests that need vision go to the local model. With Vercel AI Gateway, the transcript and screenshot go to Vercel and the selected provider. With DeepSeek, they go to DeepSeek. With TrustedRouter, they go to TrustedRouter and the model provider. With an [OpenAI-compatible API](../SECURITY.md#what-leaves-your-computer), they go to your configured URL.
 
 **If a spoken command feels slow**, try typing the same [built-in command](commands.md) first. A match like “scroll down” runs locally. If Whisper hears different words, Ishara may ask the vision model instead. With a cloud model, an action and a follow-up check of the updated screen can take two network round trips after transcription.
 
@@ -81,7 +81,7 @@ Whisper can start transcribing a short command during the pause at the end. If y
 
 ## MiniCPM Live
 
-MiniCPM-o 4.5 takes both microphone audio and images. It works on its own, without Whisper, Ollama or a second language model. MiniCPM Live answers in text. Its replies can’t click or type. You can still type [built-in commands](../README.md#local-commands) yourself.
+MiniCPM-o 4.5 takes both microphone audio and images. It works on its own, without Whisper, Ollama or a second language model. MiniCPM Live answers in text. Its replies can’t click or type. You can still type [built-in commands](../README.md#use-it) yourself.
 
 From a checkout of the Studio source, run these commands.
 

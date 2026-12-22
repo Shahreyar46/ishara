@@ -1,6 +1,6 @@
 # ইশারা ব্যবহারের নিয়ম
 
-[English](guide.md)
+[English](guide.md) · ধাপে ধাপে: [Windows](install.bn.md) · [Mac](install-mac.bn.md) · [Linux](install-linux.bn.md) · [কীভাবে কাজ করে](how-it-works.bn.md)
 
 ## Install
 
@@ -45,12 +45,12 @@ npm start
 
 ## কোন AI নেব?
 
-| আপনার আছে                                                     | বাছুন                                          | খরচ                                 |
-| ------------------------------------------------------------- | --------------------------------------------- | ----------------------------------- |
-| ChatGPT plan                                                  | **Use ChatGPT**, তারপর login। Codex CLI লাগবে | আপনার plan থেকে                     |
-| Claude plan                                                   | **Use Claude**। Claude Code লাগবে (নিচে দেখুন) | আপনার plan থেকে                     |
-| ভালো PC, পুরো গোপনীয়তা চান                                     | **Keep it on this PC**                        | Free, ১.৯ GB download               |
-| Google, OpenAI, Anthropic, OpenRouter, Vercel বা DeepSeek key | **Use an API key**                            | ওই কোম্পানিকে। Google এ অল্প free আছে |
+| আপনার আছে                                                     | বাছুন                                                            | খরচ                                 |
+| ------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------- |
+| ChatGPT plan                                                  | **Use ChatGPT**, তারপর login। Linux-এ আগে Codex CLI install করুন | আপনার plan থেকে                     |
+| Claude plan                                                   | **Use Claude**। Claude Code লাগবে (নিচে দেখুন)                   | আপনার plan থেকে                     |
+| ভালো PC, পুরো গোপনীয়তা চান                                     | **Keep it on this PC**                                          | Free, ১.৯ GB download               |
+| Google, OpenAI, Anthropic, OpenRouter, Vercel বা DeepSeek key | **Use an API key**                                              | ওই কোম্পানিকে। Google এ অল্প free আছে |
 
 Free Google key তে limit শেষ দেখালে **Gemini 3.1 Flash Lite** নিন।
 

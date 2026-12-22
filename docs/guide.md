@@ -1,6 +1,6 @@
 # Using Ishara
 
-[বাংলা](guide.bn.md)
+[বাংলা](guide.bn.md) · Step by step: [Windows](install.md) · [Mac](install-mac.md) · [Linux](linux.md) · [How it works](how-it-works.md)
 
 ## Install
 
@@ -51,12 +51,12 @@ Setup takes you through five steps. You can skip any of them.
 
 ## Which AI should I choose?
 
-| You have                                                        | Choose                                             | Cost                                                         |
-| --------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------ |
-| ChatGPT plan                                                    | **Use ChatGPT**, then sign in. Needs the Codex CLI | Counts toward your plan                                      |
-| Claude plan                                                     | **Use Claude**. Needs Claude Code, described below | Counts toward your plan                                      |
-| A fast computer, and you want full privacy                      | **Keep it on this PC**                             | Free, 1.9 GB download                                        |
-| A Google, OpenAI, Anthropic, OpenRouter, Vercel or DeepSeek key | **Use an API key**                                 | Paid to that company. Google has a free tier with low limits |
+| You have                                                        | Choose                                                               | Cost                                                         |
+| --------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------ |
+| ChatGPT plan                                                    | **Use ChatGPT**, then sign in. On Linux, install the Codex CLI first | Counts toward your plan                                      |
+| Claude plan                                                     | **Use Claude**. Needs Claude Code, described below                   | Counts toward your plan                                      |
+| A fast computer, and you want full privacy                      | **Keep it on this PC**                                               | Free, 1.9 GB download                                        |
+| A Google, OpenAI, Anthropic, OpenRouter, Vercel or DeepSeek key | **Use an API key**                                                   | Paid to that company. Google has a free tier with low limits |
 
 With a free Google key, pick **Gemini 3.1 Flash Lite** if Gemini 4 Neon says you reached your limit.
 

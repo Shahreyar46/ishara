@@ -13,7 +13,7 @@ reset zoom
 open downloads
 ```
 
-[Ishara 0.8.0](../README.md#download) includes [numbered navigation](#choose-a-control-by-number) and [saved workflows](#save-and-replay-a-workflow). Both work with typed commands or local Whisper on supported connections.
+[Ishara 0.8.0](../README.md#install) includes [numbered navigation](#choose-a-control-by-number) and [saved workflows](#save-and-replay-a-workflow). Both work with typed commands or local Whisper on supported connections.
 
 ## What runs locally?
 
@@ -137,7 +137,7 @@ Focus a scratch document before testing. Commands use the active application's k
 
 ## Gamepads and pointer drift
 
-If Ishara says “Paused · You took control” while your hands are off the stick, open **Settings → Preferences → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available in [Ishara 0.8.0](../README.md#download) on all three desktops.
+If Ishara says “Paused · You took control” while your hands are off the stick, open **Settings → Preferences → Pointer tolerance**. Changes apply immediately, even if you skipped connection setup. This setting is available in [Ishara 0.8.0](../README.md#install) on all three desktops.
 
 | Setting    | When to use it                                                                                                                                                                                |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,4 +193,4 @@ Numbered selections always require approval. Switching providers or changing the
 
 After an input that should affect the screen, Ishara checks for a visible response. For a click with coordinates it checks the area around the click, so an animation elsewhere doesn't count as feedback. If that area stays the same after a second sample, Ishara skips dependent steps and asks the model to inspect the new image. The click may have worked elsewhere on the screen. A changed image alone cannot prove that a payment, save or other operation succeeded. Check the result in the app.
 
-**Share button names** in **Settings → More** is on by default for Claude Code and ChatGPT on your own plan, which already see the screen, and off for every other AI. It lets the model click a control by its name without another look. Check [what gets shared](../SECURITY.md#active-window-controls) before turning it on.
+**Share button names** in **Settings → More** is on by default for Claude Code and ChatGPT on your own plan, which already see the screen, and off for every other AI. It lets the model click a control by its name without another look. Check [what gets shared](../SECURITY.md#limits) before turning it on.

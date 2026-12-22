@@ -6,7 +6,7 @@ For people who want to run Ishara from source, test it and send changes. To just
 
 - [Node.js 24](https://nodejs.org) (22.13 or newer works) and npm
 - [Git](https://git-scm.com)
-- [Claude Code](install.md#1-install-claude-code-isharas-brain) signed in, if you want to talk to a real AI. Tests don't need it.
+- [Claude Code](install.md#1-optional-install-claude-code) signed in, if you want to talk to a real AI. Tests don't need it.
 
 ## 2. Clone and run
 

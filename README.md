@@ -2,7 +2,7 @@
 <h1 align="center">Ishara</h1>
 <p align="center">Tell your computer what to do, by voice or text.<br>Free and open source, for Windows, macOS and Linux.</p>
 
-> **Early version.** Try it on things that are safe to get wrong.
+> **Public beta.** Try it on things that are safe to get wrong. Mac support is experimental.
 
 **[Install](#install)** · **[Use it](#use-it)** · [Update](#update) · [Full guide](docs/guide.md) · [বাংলা গাইড](docs/guide.bn.md) · [Work on the code](#run-or-change-the-code)
 
@@ -32,7 +32,19 @@ curl -fsSL https://raw.githubusercontent.com/Shahreyar46/ishara/main/install.sh 
 npx github:Shahreyar46/ishara
 ```
 
-**By hand.** Get the file from [Releases](https://github.com/Shahreyar46/ishara/releases/latest). The files are not signed yet, so Windows and macOS warn about them. The [Windows guide](docs/install.md) ([বাংলা](docs/install.bn.md)) goes through every step and the usual problems.
+**By hand.** Get the file from [Releases](https://github.com/Shahreyar46/ishara/releases/latest). The files are not signed yet, so Windows and macOS warn about them.
+
+## Guides
+
+| Guide                | English                              | বাংলা                                     |
+| -------------------- | ------------------------------------ | ----------------------------------------- |
+| Install on Windows   | [Windows](docs/install.md)           | [Windows](docs/install.bn.md)             |
+| Install on a Mac     | [Mac](docs/install-mac.md)           | [Mac](docs/install-mac.bn.md)             |
+| Install on Linux     | [Linux](docs/linux.md)               | [Linux](docs/install-linux.bn.md)         |
+| How it works         | [How it works](docs/how-it-works.md) | [কীভাবে কাজ করে](docs/how-it-works.bn.md) |
+| Everything it can do | [Full guide](docs/guide.md)          | [পুরো guide](docs/guide.bn.md)             |
+
+The install guides also cover the usual problems and what to do.
 
 ## Use it
 
@@ -65,7 +77,7 @@ Ishara asks once whether it may look for a new version every day. When there is 
 
 | You have       | How to connect                                                                     | API key |
 | -------------- | ---------------------------------------------------------------------------------- | ------- |
-| A ChatGPT plan | Sign in during setup, through the Codex CLI                                        | No      |
+| A ChatGPT plan | Sign in during setup. On Linux, install the Codex CLI first                        | No      |
 | A Claude plan  | Choose Use Claude during setup, through Claude Code                                | No      |
 | Neither        | Run a model on your computer, with a 1.9 GB download or Ollama                     | No      |
 | An API key     | OpenAI, Anthropic, Google Gemini, OpenRouter, Vercel, DeepSeek, or your own server | Yes     |
