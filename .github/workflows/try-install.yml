@@ -16,7 +16,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, windows-latest, macos-latest, ubuntu-22.04, ubuntu-latest]
+        os:
+          [
+            windows-2022,
+            windows-latest,
+            macos-15,
+            macos-26,
+            ubuntu-22.04,
+            ubuntu-latest,
+          ]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Install on Windows with the command from the README

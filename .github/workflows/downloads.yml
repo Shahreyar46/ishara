@@ -41,7 +41,7 @@ jobs:
         include:
           - os: windows-latest
             args: --win nsis --x64
-          - os: macos-latest
+          - os: macos-26
             # Without a certificate the app still needs a signature of its own,
             # or macOS sees changed files and may refuse to open it.
             args: --mac --arm64 --config.mac.identity=-
@@ -87,7 +87,8 @@ jobs:
         include:
           - { os: windows-2022, files: windows-latest }
           - { os: windows-latest, files: windows-latest }
-          - { os: macos-latest, files: macos-latest }
+          - { os: macos-15, files: macos-26 }
+          - { os: macos-26, files: macos-26 }
           - { os: ubuntu-22.04, files: ubuntu-22.04 }
           - { os: ubuntu-latest, files: ubuntu-22.04 }
     runs-on: ${{ matrix.os }}

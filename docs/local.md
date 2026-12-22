@@ -96,12 +96,12 @@ Choose **MiniCPM Live** in Ishara and start listening. Ask “What color is the 
 
 ## Local services and privacy
 
-| Service         | Default address   | Port override in Ishara |
-| --------------- | ----------------- | ----------------------- |
-| Ollama          | `127.0.0.1:11434` | `ISHARA_OLLAMA_PORT`    |
-| Studio | `127.0.0.1:8080`  | `ISHARA_STUDIO_PORT`    |
-| Whisper         | `127.0.0.1:8178`  | `ISHARA_WHISPER_PORT`   |
-| MiniCPM         | `127.0.0.1:9060`  | `ISHARA_MINICPM_PORT`   |
+| Service | Default address   | Port override in Ishara |
+| ------- | ----------------- | ----------------------- |
+| Ollama  | `127.0.0.1:11434` | `ISHARA_OLLAMA_PORT`    |
+| Studio  | `127.0.0.1:8080`  | `ISHARA_STUDIO_PORT`    |
+| Whisper | `127.0.0.1:8178`  | `ISHARA_WHISPER_PORT`   |
+| MiniCPM | `127.0.0.1:9060`  | `ISHARA_MINICPM_PORT`   |
 
 Overrides change the client port only. Use trusted local services. Loopback keeps traffic on this computer, but other programs on it could impersonate a service. Ishara rejects redirects and requires Studio’s restricted MiniCPM build. That server uses temporary media files. An interrupted process can leave files behind. [Read the privacy notes](../SECURITY.md) before sharing a sensitive window.
 

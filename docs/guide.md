@@ -47,7 +47,7 @@ Setup takes you through five steps. You can skip any of them.
 2. **Voice test.**
 3. **Your AI.** See the next section.
 4. **Access.** macOS asks for Screen Recording and Accessibility. Windows asks for nothing.
-5. **Shortcut.** Alt + Space unless another app uses it. It opens and hides Ishara.
+5. **Shortcut.** Ctrl + Space unless another app uses it. It opens and hides Ishara.
 
 ## Which AI should I choose?
 
@@ -62,7 +62,7 @@ With a free Google key, pick **Gemini 3.1 Flash Lite** if Gemini 4 Neon says you
 
 ## Open and close it
 
-- **Open:** click Ishara in the taskbar or the Dock, or on the desktop if you turned that on in Settings. Its window opens, where you type, talk and see what it is doing. **Alt + Space** opens the small bar instead.
+- **Open:** click Ishara in the taskbar or the Dock, or on the desktop if you turned that on in Settings. Its window opens, where you type, talk and see what it is doing. **Ctrl + Space** opens the small bar instead.
 - **Close:** press **Quit Ishara** in the window. If Ishara is shown in the taskbar only, the X quits it too. Otherwise the X leaves it running in the tray.
 
 ## Ask for something

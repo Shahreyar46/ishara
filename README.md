@@ -37,7 +37,7 @@ npx github:Shahreyar46/ishara
 ## Use it
 
 1. Open Ishara. Setup helps you choose an AI, a microphone and a shortcut. You can skip any part.
-2. Press **Alt + Space** from anywhere.
+2. Press **Ctrl + Space** from anywhere. If another app already uses those keys, it is **Alt + Space** (**Option + Space** on a Mac).
 3. Type what you want, or press the microphone and say it.
 
 | Say or type                                        | What happens                       |
@@ -95,19 +95,19 @@ npm start
 
 To change it, press **Fork** on GitHub and clone your own copy instead. The code is MIT: use it, change it and share it, and keep the [license](LICENSE) with it.
 
-| Command             | What it does                                                    |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run voice`     | Adds speech recognition on Windows, once                        |
-| `npm run whisper`   | The same on a Mac. Needs Git, CMake and a C++ compiler          |
-| `npm run check`     | Formatting and all tests                                        |
-| `npm run smoke`     | Tests the real windows                                          |
-| `npm run dist:win`  | Builds the Windows installer into `dist/`, after `npm run voice` |
+| Command            | What it does                                                     |
+| ------------------ | ---------------------------------------------------------------- |
+| `npm run voice`    | Adds speech recognition on Windows, once                         |
+| `npm run whisper`  | The same on a Mac. Needs Git, CMake and a C++ compiler           |
+| `npm run check`    | Formatting and all tests                                         |
+| `npm run smoke`    | Tests the real windows                                           |
+| `npm run dist:win` | Builds the Windows installer into `dist/`, after `npm run voice` |
 
 [docs/develop.md](docs/develop.md) explains the code, how to send a change and how to release a version.
 
 ## Tested so far
 
-The test suite runs on Windows, macOS and Linux for every change. Hiding windows has been checked on a real Windows 11 desktop. On macOS the same code has not been tried on a real desktop yet, and on Linux the window view is not available, so the AI gets the whole screen.
+The test suite runs on Windows, macOS and Linux for every change. Before a release is published, its files are installed and used on fresh Windows, macOS and Ubuntu computers: quick commands on all of them, and on Windows also a whole task with a stand-in AI. Hiding windows has been checked on a real Windows 11 desktop. On macOS the same code has not been tried on a real desktop yet, and on Linux the window view is not available, so the AI gets the whole screen.
 
 ## License
 

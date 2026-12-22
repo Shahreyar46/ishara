@@ -41,7 +41,7 @@ npm start
 
 ## প্রথমবারের setup
 
-পাঁচটা ধাপ, যেকোনোটা বাদ দিতে পারেন: microphone, কথার test, AI বাছাই, permission, shortcut। সাধারণত **Alt + Space** চাপলে ইশারা খোলে আর লুকায়।
+পাঁচটা ধাপ, যেকোনোটা বাদ দিতে পারেন: microphone, কথার test, AI বাছাই, permission, shortcut। সাধারণত **Ctrl + Space** চাপলে ইশারা খোলে আর লুকায়।
 
 ## কোন AI নেব?
 
@@ -56,7 +56,7 @@ Free Google key তে limit শেষ দেখালে **Gemini 3.1 Flash Lit
 
 ## খোলা আর বন্ধ করা
 
-- **খুলতে:** taskbar, Dock বা desktop এর ইশারা icon এ click করুন। একটা window খুলবে, সেখানেই লিখবেন, কথা বলবেন আর কাজের অগ্রগতি দেখবেন। **Alt + Space** চাপলে ছোট bar খোলে।
+- **খুলতে:** taskbar, Dock বা desktop এর ইশারা icon এ click করুন। একটা window খুলবে, সেখানেই লিখবেন, কথা বলবেন আর কাজের অগ্রগতি দেখবেন। **Ctrl + Space** চাপলে ছোট bar খোলে।
 - **বন্ধ করতে:** window এর **Quit Ishara** চাপুন। ইশারা শুধু taskbar এ রাখলে X চাপলেও বন্ধ হয়, নাহলে X চাপলে tray তে চালু থাকে।
 
 ## কীভাবে বলবেন

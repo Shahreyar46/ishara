@@ -57,7 +57,7 @@ function Install-Ishara {
     # Not -Wait: that would also wait for Ishara itself, which opens at the end.
     $run.WaitForExit()
     if ($run.ExitCode -ne 0) { throw "The installer ended with code $($run.ExitCode)." }
-    Write-Host "Ishara $version is installed. Press Alt + Space to open it."
+    Write-Host "Ishara $version is installed. Press Ctrl + Space to open it."
   } finally {
     Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue
   }
