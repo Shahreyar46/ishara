@@ -1,0 +1,48 @@
+name: Mac only
+on:
+  push:
+    branches: ["probe/mac-typing"]
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    env:
+      RUNNER_IMAGE: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Install with the public command
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/install.sh | sh
+          codesign --verify --deep --strict /Applications/Ishara.app
+          echo "::notice title=Public install::$(defaults read /Applications/Ishara.app/Contents/Info CFBundleShortVersionString) on ${{ matrix.os }}"
+      - name: Quick commands
+        run: node scripts/try-installed.js /Applications/Ishara.app/Contents/MacOS/Ishara
+      # Only on this throwaway computer: what a person allows in System Settings.
+      - name: Allow Ishara to see the screen and type
+        if: always()
+        run: |
+          db="/Library/Application Support/com.apple.TCC/TCC.db"
+          for service in kTCCServiceAccessibility kTCCServiceScreenCapture kTCCServicePostEvent kTCCServiceListenEvent; do
+            sudo sqlite3 "$db" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,indirect_object_identifier) VALUES ('$service','app.ishara.desktop',0,2,4,1,'UNUSED');" 2>> tcc.log || true
+          done
+          echo "::notice title=Allowed::$(csrutil status) $(sudo sqlite3 "$db" "SELECT service||'='||auth_value FROM access WHERE client='app.ishara.desktop'" 2>&1 | tr '\n' ' ') $(tr '\n' ' ' < tcc.log)"
+          sudo pkill tccd || true
+          sleep 3
+      - name: An AI task that types
+        if: always()
+        env:
+          GRANTED: "true"
+        run: node scripts/try-installed.js /Applications/Ishara.app/Contents/MacOS/Ishara

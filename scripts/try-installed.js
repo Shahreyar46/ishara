@@ -13,6 +13,7 @@ const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
 
 const [program, option] = process.argv.slice(2);
+const granted = process.env.GRANTED === "true";
 const handsOff = option === "--hands-off";
 const win = process.platform === "win32";
 const mac = process.platform === "darwin";
@@ -114,6 +115,7 @@ const running = (name) =>
     ? execFileSync("tasklist", { encoding: "utf8" }).includes(name)
     : execFileSync("ps", ["-axo", "comm"], { encoding: "utf8" }).includes(name);
 const clipboard = () =>
+  mac ? execFileSync("pbpaste", { encoding: "utf8" }) :
   execFileSync(
     "powershell.exe",
     ["-NoProfile", "-Command", "Get-Clipboard -Raw"],
@@ -138,11 +140,10 @@ async function main() {
     path.join(folder, "preferences.json"),
     JSON.stringify({ onboarded: true, reviewMode: "matters", voice: false }),
   );
-  const app = spawn(
-    program,
-    ["--remote-debugging-port=" + port, "--user-data-dir=" + folder],
-    { stdio: "ignore" },
-  );
+  const flags = ["--remote-debugging-port=" + port, "--user-data-dir=" + folder];
+  const app = granted
+    ? spawn("open", ["-n", "-W", "-a", "/Applications/Ishara.app", "--args", ...flags], { stdio: "ignore" })
+    : spawn(program, flags, { stdio: "ignore" });
   app.on("error", (error) => say("Couldn't start: " + error.message));
   const failures = [];
   const step = async (name, work) => {
@@ -207,6 +208,19 @@ async function main() {
       );
     });
     // macOS lets nobody but its owner allow typing, so this can't run there.
+    if (granted)
+      await step("Mac: an AI sees the screen, and Ishara types for it", async () => {
+        const note = path.join(folder, "note.txt");
+        fs.writeFileSync(note, "");
+        execFileSync("open", ["-a", "TextEdit", note]);
+        await wait(4000);
+        const state = await bar('sky.invoke("settings").then((s) => JSON.stringify(s.permissions || null))');
+        const said = await ask("write the words in the empty note please");
+        const about = JSON.stringify({ state, said, clip: clipboard().slice(0, 60), ...seen }).slice(0, 900);
+        console.log("::notice title=Mac typing::" + about);
+        assert.ok(seen.pictures > 0, "The AI got no picture. " + about);
+        assert.ok(clipboard().includes(words), "Nothing was typed. " + about);
+      });
     if (!handsOff && win)
       await step("An AI sees the screen, and Ishara types for it", async () => {
         await wait(1000);
@@ -249,6 +263,7 @@ async function main() {
     });
   } finally {
     app.kill();
+    if (granted) try { execFileSync("pkill", ["-x", "Ishara"]); } catch {}
     server.close();
   }
   if (process.env.CI)
