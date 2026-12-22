@@ -79,14 +79,19 @@ test("the next time follows the clock on the wall", () => {
 function team(t, start = new Date(2026, 11, 18, 9, 0).getTime()) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "ishara-team-"));
   const clock = { now: start };
-  const make = () =>
-    new Team({
+  const teams = [];
+  const make = () => {
+    const one = new Team({
       file: () => path.join(folder, "team.json"),
       now: () => clock.now,
     });
+    teams.push(one);
+    return one;
+  };
   const made = make();
   t.after(async () => {
-    await made.saving;
+    // Every copy may still be writing, not only the first one.
+    for (const one of teams) await one.saving;
     fs.rmSync(folder, { recursive: true, force: true });
   });
   return { made, make, clock };
